@@ -1,7 +1,3 @@
-/* Stylora — data.js
-   Harga ditulis dalam ribuan rupiah (349 = Rp349.000).
-   Nama file gambar produk di folder img/ = id produk (contoh: w1.jpg). */
-
 const NAMA_KATEGORI = {
   "wanita": "Wanita",
   "pria": "Pria",
