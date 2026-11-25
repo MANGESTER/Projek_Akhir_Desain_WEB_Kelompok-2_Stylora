@@ -1,3 +1,4 @@
+/* Stylora — style.css | Design tokens diambil dari mockup */
 :root {
   --bg: #faf8f4;
   --sec: #f0ede6;
@@ -187,7 +188,7 @@ h3 {
 
 #menu {
   display: flex;
-  gap: 28px;
+  gap: 22px;
 }
 
 #menu a {
@@ -208,7 +209,7 @@ h3 {
 .acts {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   font-size: 13px;
 }
 
@@ -838,7 +839,8 @@ blockquote {
 }
 
 .pagehead {
-  padding: 48px 0 8px;
+  padding-top: 48px;
+  padding-bottom: 8px;
 }
 
 .pagehead p {
@@ -1012,6 +1014,32 @@ blockquote {
 }
 
 /* ===== Responsif ===== */
+/* Menu hamburger muncul mulai 1100px karena menu cukup banyak */
+@media (max-width: 1100px) {
+  #burger {
+    display: block;
+  }
+  #menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 72px;
+    background: var(--bg);
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  #menu.open {
+    display: flex;
+  }
+  #menu a {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
 @media (max-width: 1000px) {
   .wrap {
     padding: 0 32px;
@@ -1066,28 +1094,6 @@ blockquote {
   }
   .info h1 {
     font-size: 28px;
-  }
-  #burger {
-    display: block;
-  }
-  #menu {
-    display: none;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 72px;
-    background: var(--bg);
-    flex-direction: column;
-    gap: 0;
-    padding: 8px 20px 16px;
-    border-bottom: 1px solid var(--line);
-  }
-  #menu.open {
-    display: flex;
-  }
-  #menu a {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
   }
   .nl-row {
     flex-direction: column;
@@ -1372,5 +1378,543 @@ select:focus {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+
+/* ===== Tambahan: koleksi pribadi, brand, lookbook, ulasan, dan filter budget ===== */
+
+/* Kartu produk: bahan, rating, dan tombol simpan ke koleksi */
+.kol {
+  position: absolute;
+  top: 50px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  z-index: 2;
+}
+
+.oc .kol {
+  top: 10px;
+}
+
+.kol svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.kol.on svg {
+  fill: var(--olive);
+  stroke: var(--olive);
+}
+
+.bhn {
+  font-size: 11px;
+  color: var(--mut);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rt {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.rt b {
+  font-weight: 600;
+}
+
+.oc .ph {
+  aspect-ratio: 3/2;
+}
+
+.btn.line.on {
+  background: var(--ink);
+  color: #fff;
+}
+
+.kolrow {
+  grid-template-columns: 1fr;
+}
+
+/* Modal bisa digulir bila isinya panjang */
+.box {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+/* Direktori brand */
+.bc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 16px;
+}
+
+.bc > * {
+  min-width: 0;
+}
+
+.bc:hover {
+  border-color: var(--ink);
+}
+
+.bc-th {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.bc-th img {
+  width: 100%;
+  aspect-ratio: 7/8;
+  object-fit: cover;
+  background: var(--sec);
+}
+
+.bc h3 {
+  margin-top: 4px;
+}
+
+.bc .mut {
+  font-size: 13px;
+}
+
+.bc .ul {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.bc-st {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin: 4px 0 0;
+}
+
+.bc-st dt {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--mut);
+}
+
+.bc-st dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bc-bd {
+  color: var(--olive);
+  font-weight: 500;
+}
+
+.bc-st div:first-child {
+  grid-column: 1 / -1;
+}
+
+.bc-lg {
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 40px;
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 20px;
+}
+
+.bc-lg div:first-child {
+  grid-column: auto;
+}
+
+/* Foto utama outfit berbentuk kolase 3:2 (tidak dipotong menjadi persegi) */
+.gal > img.og {
+  aspect-ratio: 3/2;
+}
+
+/* Detail outfit: langkah padu padan */
+.steps {
+  list-style: none;
+  counter-reset: langkah;
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+}
+
+.steps li {
+  counter-increment: langkah;
+  position: relative;
+  padding: 0 0 22px 52px;
+}
+
+.steps li::before {
+  content: counter(langkah);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--olive);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.steps li::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 40px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--line);
+}
+
+.steps li:last-child::after {
+  display: none;
+}
+
+.steps b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Detail outfit: daftar item */
+.itl {
+  border-top: 1px solid var(--line);
+}
+
+.it {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.it img {
+  width: 72px;
+  height: 84px;
+  object-fit: cover;
+}
+
+.it-i {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.it-i .nm {
+  font-size: 15px;
+}
+
+.it-h {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.it-h b {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.it-b {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.it-b .btn {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.it-total {
+  grid-template-columns: 1fr auto;
+  background: var(--sec);
+  padding: 14px 16px;
+  border-bottom: 0;
+}
+
+.it-total .it-h {
+  align-items: flex-end;
+}
+
+/* Foto ulasan */
+.fu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.fu-i img {
+  width: 100%;
+  aspect-ratio: 206/220;
+  object-fit: cover;
+  background: var(--sec);
+}
+
+.fu-i span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--mut);
+}
+
+.fu-i b {
+  display: block;
+  font-weight: 400;
+}
+
+/* Koleksi pribadi */
+.kc {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.kc-link {
+  display: block;
+  padding: 14px;
+}
+
+.kc-th {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  aspect-ratio: 16/10;
+  background: var(--sec);
+  overflow: hidden;
+}
+
+.kc-th img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.kc-kosong {
+  grid-column: 1/-1;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--mut);
+}
+
+.kc h3 {
+  margin-top: 12px;
+  font-size: 19px;
+}
+
+.kc-act {
+  display: flex;
+  gap: 16px;
+  margin-top: auto;
+  padding: 0 14px 14px;
+}
+
+.row > .kc-act {
+  padding: 0;
+  margin-top: 0;
+}
+
+.kw {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rm {
+  align-self: flex-start;
+  font-size: 12px;
+  color: var(--mut);
+  text-decoration: underline;
+  padding: 4px 0;
+}
+
+/* Formulir koleksi dan ulasan */
+.kform {
+  margin-top: 18px;
+  max-width: 560px;
+}
+
+.kform-lebar {
+  max-width: 620px;
+}
+
+.kform label,
+.uform label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.uform {
+  display: grid;
+  gap: 8px;
+}
+
+.uform input:not([type="hidden"]),
+.uform textarea,
+.uform select {
+  font-family: var(--sans);
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 14px;
+}
+
+.klist {
+  display: grid;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.kopt {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.kopt.on {
+  border-color: var(--olive);
+  background: var(--sec);
+}
+
+.kopt .cb {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  font-size: 13px;
+}
+
+.kopt.on .cb {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: #fff;
+}
+
+.kopt small {
+  color: var(--mut);
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+}
+
+.st {
+  padding: 2px;
+  font-size: 28px;
+  line-height: 1;
+  color: #cfc9bb;
+}
+
+.st.on {
+  color: var(--gold);
+}
+
+.err {
+  min-height: 18px;
+  color: #a3452f;
+}
+
+.tagku {
+  margin-left: 6px;
+  padding: 2px 6px;
+  background: var(--olive);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* Tampilan kecil untuk komponen baru */
+@media (max-width: 760px) {
+  .acts {
+    gap: 10px;
+    font-size: 12px;
+  }
+  .it {
+    grid-template-columns: 64px 1fr;
+    gap: 12px;
+  }
+  .it img {
+    width: 64px;
+    height: 76px;
+  }
+  .it-h {
+    grid-column: 2;
+    align-items: flex-start;
+  }
+  .it-b {
+    justify-content: flex-start;
+  }
+  .it-total {
+    grid-template-columns: 1fr auto;
+  }
+  .it-total .it-h {
+    grid-column: auto;
+    align-items: flex-end;
+  }
+  .bc-lg {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .fu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ===== Perbaikan: header di layar HP sempit (<= 400px) ===== */
+.favlink {
+  white-space: nowrap;
+}
+
+/* Tautan "Koleksiku" di dalam menu hamburger: hanya tampil di HP sempit */
+.m-only {
+  display: none;
+}
+
+@media (max-width: 400px) {
+  .acts a[href="#/koleksi"] {
+    display: none;
+  }
+
+  #menu a.m-only {
+    display: block;
   }
 }

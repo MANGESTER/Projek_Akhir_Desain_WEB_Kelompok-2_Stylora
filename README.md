@@ -5,15 +5,17 @@ Proyek Kelompok 2 (Desain Web, PTIK UNS). Website statis (HTML, CSS, JavaScript)
 ```
 index.html   Kerangka halaman (navbar, footer, modal)           -> Ken
 style.css    Design system, layout responsif (Grid/Flexbox)      -> Ken
-data.js      Data produk, artikel, ulasan (dummy)                -> Adibah / Dika
-script.js    Logika: routing, pencarian, filter, sort, PDP,
-             modal "Beli di...", favorit (localStorage)          -> Dika
+data.js      Data produk, brand, outfit, artikel, ulasan,
+             panduan ukuran, perawatan (semuanya data contoh)    -> Adibah / Dika
+script.js    Logika: routing, pencarian, filter (termasuk budget), sort, PDP,
+             modal "Beli di...", favorit, ulasan, koleksi pribadi,
+             direktori brand, lookbook & outfit (localStorage)   -> Dika
 favicon.svg  Logo di tab browser (+ favicon-32.png, apple-touch-icon.png)
 img/         Aset gambar (hasil potongan dari mockup)            -> Fatimah
 README.md    Dokumentasi + catatan perubahan                     -> Keisha
 ```
 
-Gaya kode sengaja dibuat sederhana: `function` biasa, `for` loop, `if/else`, nama variabel & komentar berbahasa Indonesia, dan CSS satu properti per baris (tanpa `clamp()`/`min()`; responsif lewat media query 1000px dan 760px). `script.js` berurutan dari atas: alat bantu, favorit, toast & modal, komponen HTML, halaman, router, event, lalu jalankan aplikasi.
+Gaya kode sengaja dibuat sederhana: `function` biasa, `for` loop, `if/else`, nama variabel & komentar berbahasa Indonesia, dan CSS satu properti per baris (tanpa `clamp()`/`min()`; responsif lewat media query 1100px (menu hamburger), 1000px, dan 760px). `script.js` berurutan dari atas: alat bantu, favorit/ulasan/koleksi, toast & modal, komponen HTML, halaman, router, event, lalu jalankan aplikasi.
 
 ## Menjalankan
 Buka `index.html` di browser, atau jalankan server lokal (`python3 -m http.server`) lalu buka `http://localhost:8000`.
@@ -29,8 +31,12 @@ Deploy: GitHub repo > Settings > Pages > Branch `main` / root. Navigasi memakai 
 | Inspirasi Gaya + artikel | `#/inspirasi`, `#/inspirasi/j1` | Mockup 1 & 2 |
 | Tentang Kami | `#/tentang` | Mockup 2 |
 | Favorit | `#/favorit` | Mockup 1 (Wishlist) |
+| Direktori Brand + detail brand | `#/brand`, `#/brand/ruang` | Kebutuhan pengguna (Bab V riset) |
+| Lookbook per acara | `#/lookbook`, `#/lookbook/kuliah` | Kebutuhan pengguna (Bab V riset) |
+| Detail Outfit | `#/outfit/o1` | Kebutuhan pengguna (Bab V riset) |
+| Koleksi pribadi + detail koleksi | `#/koleksi`, `#/koleksi/k1` | Kebutuhan pengguna (Bab V riset) |
 
-Fitur sesuai dokumen: pencarian, penyaringan kategori, sorting, PDP, modal "Beli di...", favorit berbasis `localStorage` (kunci `stylora:fav`).
+Fitur sesuai dokumen: pencarian, penyaringan kategori, sorting, PDP, modal "Beli di...", favorit berbasis `localStorage` (kunci `stylora:fav`). Fitur dari kebutuhan pengguna dijelaskan pada bagian E.
 
 ## Efek & Transisi
 - **CSS** (bagian paling bawah `style.css`): hover/klik tombol, kartu naik saat hover, fokus input, kartu muncul bertahap, modal/pencarian/menu HP muncul halus.
@@ -48,7 +54,7 @@ Fitur sesuai dokumen: pencarian, penyaringan kategori, sorting, PDP, modal "Beli
 5. **PDP berupa halaman penuh, bukan modal.** Dokumen menyebut "modal detail produk (PDP)", tetapi Mockup 3 berupa halaman. Mengikuti mockup; modal hanya dipakai untuk "Beli di...".
 6. **Tipografi.** Dokumen: Plus Jakarta Sans. Mockup: judul berserif. Dipakai Plus Jakarta Sans (teks/UI) + Lora (judul/logo). Warna earth-tone diambil langsung dari mockup (olive `#62674f`, krem `#faf8f4`, sage `#e5e5d9`).
 7. **Perbaikan salin teks mockup:** deskripsi Aksesori yang tertulis "Koleksi esensial wanita" diperbaiki; judul "Koleksi terbaru minggu ini !!!" dirapikan; "Cerita RUANG" -> "Cerita Stylora".
-8. **Nama & harga produk.** Mockup hanya menampilkan nama generik ("Kemeja", "Sepatu") dengan harga berulang. Dibuat **data dummy** bernama dan berharga berbeda di `script.js`. **Perlu diganti data asli.**
+8. **Nama & harga produk.** Mockup hanya menampilkan nama generik ("Kemeja", "Sepatu") dengan harga berulang. Dibuat **data dummy** bernama dan berharga berbeda di `data.js`. **Perlu diganti data asli.**
 
 ### B. Tambahan di luar mockup (diminta dokumen / agar fungsional)
 1. **Pencarian** (ikon Cari di navbar) dengan hasil langsung. Dokumen: Dika.
@@ -60,8 +66,28 @@ Fitur sesuai dokumen: pencarian, penyaringan kategori, sorting, PDP, modal "Beli
 7. Aset foto **dipotong dari mockup** (resolusi terbatas); Fatimah perlu mengganti dengan hasil ekspor Figma ke folder `img/` (nama file = id produk, mis. `w1.jpg`).
 
 ### C. Belum dikerjakan
-- Slider hero (indikator 01/03), dropdown mega-menu, tulis ulasan (tombol menampilkan notifikasi), halaman Keranjang/Checkout, ulasan untuk produk selain `w1`.
+- Slider hero (indikator 01/03), dropdown mega-menu, halaman Keranjang/Checkout.
+- Unggah foto pada ulasan (ulasan pengunjung saat ini hanya teks dan rating), serta login atau penyimpanan koleksi di server (koleksi dan ulasan pengunjung tersimpan di browser perangkat itu saja).
 - Link toko memakai pencarian marketplace sebagai placeholder; ganti dengan tautan produk asli per toko.
 
 ### D. Pembagian tugas (tetap, hanya penambahan)
 Struktur peran pada dokumen tidak diubah. Tambahan kecil: Adibah memvalidasi data ulasan/label bahan pada data dummy, dan Keisha memakai daftar di atas sebagai checklist QA (filter, sort, favorit, modal, responsif HP/tablet/desktop).
+
+### E. Pembaruan: pemenuhan kebutuhan pengguna (Bab V, 5.1 riset)
+Pembaruan ini menutup enam kebutuhan pada tabel *Kebutuhan Desain Website dan Prioritas*.
+
+| No | Kebutuhan (prioritas) | Yang ditambahkan |
+|---|---|---|
+| 1 | Rating, ulasan, foto ulasan (Tinggi) | Ulasan untuk **semua 29 produk** (87 ulasan, 53 di antaranya berfoto). Rating **dihitung otomatis** dari ulasan dan tampil di kartu, halaman produk, brand, dan outfit. Tab ulasan: Semua, Dengan foto, Sesuai ukuran. Tombol **Tulis ulasan** berfungsi (nama, bintang, teks) dan tersimpan di `localStorage` (`stylora:ulasan`). Foto ulasan juga tampil pada halaman brand dan outfit. |
+| 2 | Daftar item per outfit dan "Beli di..." (Tinggi) | Halaman **Detail Outfit** berisi daftar item beserta harga, total, dan tombol Shopee/Tokopedia/WhatsApp per item. Tautan mengarah ke pencarian di situs resmi masing-masing toko (tidak ke akun toko tertentu); WhatsApp hanya membuka WhatsApp. |
+| 3 | Direktori brand, kisaran harga, filter budget (Sedang) | Halaman **Direktori Brand** (kisaran harga, jumlah produk, rating per brand) dan **detail brand**. **Filter budget** (di bawah Rp100 ribu, Rp100-250 ribu, Rp251-500 ribu, di atas Rp500 ribu) pada halaman kategori, detail brand, dan direktori brand. Pengurutan ditambah "Rating tertinggi". Harga data contoh disesuaikan: 22 dari 29 produk berharga Rp250 ribu atau kurang, selaras dengan budget responden. |
+| 4 | Panduan padu padan dan lookbook per acara (Sedang) | Halaman **Lookbook** dengan 4 acara (Kuliah, Hangout, Kerja/Magang, Acara Spesial), 12 outfit, tiap outfit berisi **langkah padu padan** dan tips. "Cocok Dipadukan Dengan" kini dihitung dari outfit dan jenis produk (bukan daftar tetap), dan halaman produk menampilkan outfit yang memuat produk itu. |
+| 5 | Label bahan, panduan ukuran, artikel perawatan (Sedang) | Bahan tampil di kartu. **Panduan ukuran** lengkap per jenis (atasan wanita/pria, rok, celana wanita/pria, setelan, sepatu) dan spesifikasi ukuran untuk tas, jam, perhiasan, dan hijab. Pilihan ukuran juga untuk sepatu. **Perawatan disesuaikan bahan** (linen, katun, satin, wol, kulit, perak, dan lainnya). **4 artikel perawatan** baru dengan tab jenis artikel di Inspirasi Gaya. |
+| 6 | Favorit dan koleksi pribadi (Rendah) | **Koleksi pribadi**: buat, ubah nama, dan hapus koleksi; simpan produk, outfit, atau artikel ke satu atau beberapa koleksi (`stylora:koleksi`). Favorit tetap ada sebagai koleksi bawaan. |
+
+Catatan teknis pembaruan ini:
+- Menu bertambah (**Lookbook**, **Brand**) dan tautan **Koleksiku** di navbar; menu hamburger kini muncul mulai lebar 1100px.
+- Semua data baru bersifat **data contoh** untuk tugas: brand, harga, ulasan, outfit, dan angka rating. Ulasan, nama pengulas, dan foto ulasan bukan dari pembeli sungguhan.
+- Foto produk (`w1.jpg`, dst.) dibersihkan dari lencana dan ikon hati yang tertanam pada hasil potongan mockup, serta pita krem di bagian bawah sebagian foto, supaya tidak tampil dobel dengan lencana HTML. Foto turunan baru: kolase outfit (`o1.jpg` sampai `o12.jpg`), gambar artikel perawatan (`j4` sampai `j7`), dan foto ulasan (`rv-*.jpg`) dibuat dari foto produk.
+- Perbaikan: padding samping `.pagehead` yang hilang (judul halaman menempel ke tepi kiri), tab ulasan "Dengan foto" kini benar-benar menyaring, dan petunjuk perawatan hijab tidak lagi memakai petunjuk aksesori.
+- Aman terhadap input pengunjung: teks ulasan, nama koleksi, dan kata pencarian ditampilkan sebagai teks (HTML di dalamnya tidak dijalankan), dan data `localStorage` yang rusak diabaikan.
