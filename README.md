@@ -91,3 +91,15 @@ Catatan teknis pembaruan ini:
 - Foto produk (`w1.jpg`, dst.) dibersihkan dari lencana dan ikon hati yang tertanam pada hasil potongan mockup, serta pita krem di bagian bawah sebagian foto, supaya tidak tampil dobel dengan lencana HTML. Foto turunan baru: kolase outfit (`o1.jpg` sampai `o12.jpg`), gambar artikel perawatan (`j4` sampai `j7`), dan foto ulasan (`rv-*.jpg`) dibuat dari foto produk.
 - Perbaikan: padding samping `.pagehead` yang hilang (judul halaman menempel ke tepi kiri), tab ulasan "Dengan foto" kini benar-benar menyaring, dan petunjuk perawatan hijab tidak lagi memakai petunjuk aksesori.
 - Aman terhadap input pengunjung: teks ulasan, nama koleksi, dan kata pencarian ditampilkan sebagai teks (HTML di dalamnya tidak dijalankan), dan data `localStorage` yang rusak diabaikan.
+
+## Tipografi (gaya terinspirasi Adidas)
+- Font: **Montserrat** (Google Fonts), dimuat lewat tag `<link>` di `index.html`. Font asli Adidas (AdiNeue) berlisensi milik Adidas dan tidak bisa dipakai bebas, jadi dipakai padanan geometris yang mirip.
+- Gaya: judul besar (`h1`, `h2`) tebal, huruf kapital, jarak huruf rapat; tombol huruf kapital dengan jarak huruf lebar; logo huruf kecil tebal. Semua aturannya ada di blok "Gaya tipografi terinspirasi Adidas" di bagian bawah `style.css`.
+- Mengganti font: ubah `--font-judul` dan `--font-teks` di bagian `:root` paling atas `style.css`, serta nama font di tag `<link>` Google Fonts pada `index.html`. Alternatif yang cocok: Inter, Archivo, atau Work Sans.
+- `favicon.svg`, `favicon-32.png`, dan `apple-touch-icon.png` sudah dibuat ulang dengan Montserrat ExtraBold agar serasi dengan logo.
+
+## Ikon, warna teks, dan logo (hasil audit konsistensi)
+- **Ikon SVG menggantikan simbol teks.** Simbol seperti ★ ☆ ↗ → ✓ ☰ 🌿 tidak ada di font Montserrat (Google Fonts hanya mengirim subset latin), sehingga browser memakai font sistem yang bentuknya berbeda di tiap perangkat. Sekarang dipakai ikon SVG (`<i class="ik ik-panah" aria-hidden="true"></i>`) yang warnanya mengikuti teks sekitarnya. Daftar ikon: `bintang`, `bintang-kosong`, `panah`, `panah-kanan`, `centang`, `daun`, `menu`. Definisinya ada di bagian "Ikon" paling bawah `style.css`.
+- **Kontras warna.** `--mut` (teks abu) diubah dari `#74756b` ke `#66675e`, dan `--gold` (bintang rating) dari `#9a7b4f` ke `#816742`, supaya lolos standar aksesibilitas WCAG AA (rasio kontras minimal 4,5:1) di semua latar. Untuk mengembalikan warna lama, ubah kedua variabel itu di bagian `:root`.
+- **Logo.** Teks logo di header disamakan dengan footer: huruf kecil `stylora.` (sesuai mockup dan favicon).
+- **CSS dirapikan.** Deklarasi lama yang sudah ditimpa blok tipografi (misalnya `h1 { font-size: 56px }` yang tertimpa 48px) dihapus, sehingga setiap properti hanya didefinisikan sekali.

@@ -107,7 +107,7 @@ function bintangHTML(rata) {
   const penuh = Math.max(0, Math.min(5, Math.round(rata)));
   let teks = '';
   for (let i = 0; i < 5; i++) {
-    teks += (i < penuh) ? '★' : '☆';
+    teks += (i < penuh) ? '<i class="ik ik-bintang" aria-hidden="true"></i>' : '<i class="ik ik-bintang-kosong" aria-hidden="true"></i>';
   }
   return teks;
 }
@@ -865,7 +865,7 @@ function bukaModalBeli(id, namaToko) {
       </div>
     </div>
     <p class="small">Kamu akan diarahkan ke toko eksternal. Harga, stok, dan transaksi mengikuti ketentuan toko. Stylora tidak memproses pembayaran.</p>
-    <a class="btn" href="${TOKO[namaToko]}${kataKunci}" target="_blank" rel="noopener">Lanjut ke ${namaToko} ↗</a>
+    <a class="btn" href="${TOKO[namaToko]}${kataKunci}" target="_blank" rel="noopener">Lanjut ke ${namaToko} <i class="ik ik-panah" aria-hidden="true"></i></a>
     <button class="btn line" data-close>Batal</button>`);
 }
 
@@ -886,7 +886,7 @@ function bukaModalKoleksi(idItem) {
     for (let i = 0; i < daftar.length; i++) {
       const ada = daftar[i].item.indexOf(idItem) !== -1;
       isi += '<button type="button" class="kopt' + (ada ? ' on' : '') + '" data-kol-toggle="' + daftar[i].id + '|' + idItem +
-        '" aria-pressed="' + (ada ? 'true' : 'false') + '"><span class="cb" aria-hidden="true">' + (ada ? '✓' : '') +
+        '" aria-pressed="' + (ada ? 'true' : 'false') + '"><span class="cb" aria-hidden="true">' + (ada ? '<i class="ik ik-centang" aria-hidden="true"></i>' : '') +
         '</span><span class="kn">' + bersihkanTeks(daftar[i].nama) + '</span><small>' + daftar[i].item.length + ' item</small></button>';
     }
     isi += '</div>';
@@ -946,7 +946,7 @@ function bukaModalUlasan(id) {
 
   let bintang = '';
   for (let i = 1; i <= 5; i++) {
-    bintang += '<button type="button" class="st" data-star="' + i + '" aria-label="' + i + ' bintang">★</button>';
+    bintang += '<button type="button" class="st" data-star="' + i + '" aria-label="' + i + ' bintang"><i class="ik ik-bintang" aria-hidden="true"></i></button>';
   }
 
   bukaModal('Tulis ulasan', `
@@ -1032,7 +1032,7 @@ function buatDaftarKategori(daftar) {
     html += `
       <a class="cat" href="#/${k.tujuan}">
         <img src="img/${k.gambar}.jpg" alt="" loading="lazy">
-        <h3>${k.judul} <i>↗</i></h3>
+        <h3>${k.judul} <i class="ik ik-panah" aria-hidden="true"></i></h3>
         <p>${k.teks}</p>
       </a>`;
   }
@@ -1048,7 +1048,7 @@ function buatRatingKartu(id) {
   if (r.jumlah === 0) {
     return '<div class="rt small">Belum ada ulasan</div>';
   }
-  return '<div class="rt"><span class="rate">★</span> <b>' + formatRata(r.rata) + '</b> <span class="mut">(' + r.jumlah + ')</span></div>';
+  return '<div class="rt"><span class="rate"><i class="ik ik-bintang" aria-hidden="true"></i></span> <b>' + formatRata(r.rata) + '</b> <span class="mut">(' + r.jumlah + ')</span></div>';
 }
 
 // Opsi dropdown filter budget
@@ -1132,7 +1132,7 @@ function buatKartuOutfit(o) {
   const r = ringkasanBanyak(o.item);
   let rating = '<div class="rt small">Belum ada ulasan</div>';
   if (r.jumlah > 0) {
-    rating = '<div class="rt"><span class="rate">★</span> <b>' + formatRata(r.rata) + '</b> <span class="mut">(' + r.jumlah + ' ulasan item)</span></div>';
+    rating = '<div class="rt"><span class="rate"><i class="ik ik-bintang" aria-hidden="true"></i></span> <b>' + formatRata(r.rata) + '</b> <span class="mut">(' + r.jumlah + ' ulasan item)</span></div>';
   }
   const untuk = (o.untuk === 'pria') ? 'Pria' : 'Wanita';
 
@@ -1188,7 +1188,7 @@ function buatKartuBrand(b, budget) {
 
   let rating = 'Belum ada ulasan';
   if (r.jumlah > 0) {
-    rating = '★ ' + formatRata(r.rata) + ' (' + r.jumlah + ')';
+    rating = '<i class="ik ik-bintang" aria-hidden="true"></i> ' + formatRata(r.rata) + ' (' + r.jumlah + ')';
   }
 
   return `
@@ -1202,7 +1202,7 @@ function buatKartuBrand(b, budget) {
         <div><dt>Produk</dt><dd>${semua.length}</dd></div>
       </dl>
       ${infoBudget}
-      <span class="ul">Lihat produk ↗</span>
+      <span class="ul">Lihat produk <i class="ik ik-panah" aria-hidden="true"></i></span>
     </a>`;
 }
 
@@ -1215,7 +1215,7 @@ function buatKartuArtikel(a) {
       <p class="eb">${a.topik}</p>
       <h3>${a.judul}</h3>
       <p>${a.deskripsi}</p>
-      <span class="ul">Baca cerita ↗</span>
+      <span class="ul">Baca cerita <i class="ik ik-panah" aria-hidden="true"></i></span>
     </a>`;
 }
 
@@ -1521,7 +1521,7 @@ function halamanBeranda() {
     kartuBrand += buatKartuBrand(BRAND[i], '');
   }
 
-  const tombolHero = '<a class="btn" href="#/koleksi-terbaru">Jelajahi koleksi ↗</a>' +
+  const tombolHero = '<a class="btn" href="#/koleksi-terbaru">Jelajahi koleksi <i class="ik ik-panah" aria-hidden="true"></i></a>' +
     '<a class="ul" href="#/inspirasi">Temukan inspirasi gayamu</a>';
 
   const html = buatHero('Koleksi baru / Edisi esensial', 'Pilih Stylemu',
@@ -1539,7 +1539,7 @@ function halamanBeranda() {
         <p class="eb">Dikurasi untukmu</p>
         <div class="row">
           <h2>Pilihan yang layak jadi favorit</h2>
-          <a class="ul" href="#/koleksi-terbaru">Lihat semua koleksi ↗</a>
+          <a class="ul" href="#/koleksi-terbaru">Lihat semua koleksi <i class="ik ik-panah" aria-hidden="true"></i></a>
         </div>
         <div class="tools">${buatTab()}</div>
         <div class="g4" id="grid"></div>
@@ -1550,7 +1550,7 @@ function halamanBeranda() {
       <p class="eb">Lookbook per acara</p>
       <div class="row">
         <h2>Padu padan untuk setiap acara</h2>
-        <a class="ul" href="#/lookbook">Semua lookbook ↗</a>
+        <a class="ul" href="#/lookbook">Semua lookbook <i class="ik ik-panah" aria-hidden="true"></i></a>
       </div><br>
       <div class="g4">${buatDaftarKategori(acara)}</div>
     </section>
@@ -1560,7 +1560,7 @@ function halamanBeranda() {
         <p class="eb">Direktori brand lokal</p>
         <div class="row">
           <h2>Kenali brand di balik pilihanmu</h2>
-          <a class="ul" href="#/brand">Semua brand ↗</a>
+          <a class="ul" href="#/brand">Semua brand <i class="ik ik-panah" aria-hidden="true"></i></a>
         </div><br>
         <div class="g3">${kartuBrand}</div>
       </div>
@@ -1570,7 +1570,7 @@ function halamanBeranda() {
       <p class="eb">Jurnal gaya</p>
       <div class="row">
         <h2>Cara baru memakai favoritmu</h2>
-        <a class="ul" href="#/inspirasi">Semua inspirasi ↗</a>
+        <a class="ul" href="#/inspirasi">Semua inspirasi <i class="ik ik-panah" aria-hidden="true"></i></a>
       </div><br>
       <div class="g3">${buatDaftarArtikel('', 3)}</div>
     </section>
@@ -1583,7 +1583,7 @@ function halamanBeranda() {
           <h2>Satu tempat untuk menemukan gayamu.</h2>
           <p class="lead" style="max-width:none">Stylora mengumpulkan inspirasi dan pilihan fashion lokal. Kami tidak menjual langsung: kamu cukup temukan yang cocok, lalu belanja di toko pilihanmu.</p>
           <div class="tags"><span>Kurasi lokal</span><span>Harga referensi</span><span>Belanja di toko resmi</span></div>
-          <a class="btn line" href="#/tentang">Kenali cerita kami ↗</a>
+          <a class="btn line" href="#/tentang">Kenali cerita kami <i class="ik ik-panah" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>`;
@@ -1612,7 +1612,7 @@ function halamanKategori(kategori) {
     opsiSub += '<option>' + daftarSub[i] + '</option>';
   }
 
-  const tombolHero = '<button class="btn" data-scroll>Lihat semua koleksi ' + NAMA_KATEGORI[kategori] + ' ↗</button>' +
+  const tombolHero = '<button class="btn" data-scroll>Lihat semua koleksi ' + NAMA_KATEGORI[kategori] + ' <i class="ik ik-panah" aria-hidden="true"></i></button>' +
     '<a class="ul" href="#/inspirasi">Temukan inspirasi gayamu</a>';
 
   const html = buatHero('Koleksi baru / Edisi esensial', header.judul, header.deskripsi, 'hero-' + kategori, tombolHero) + `
@@ -1686,7 +1686,7 @@ function halamanDetailBrand(slug) {
   const r = ringkasanBanyak(idProduk(produk));
   let rating = 'Belum ada ulasan';
   if (r.jumlah > 0) {
-    rating = '<span class="rate">★</span> ' + formatRata(r.rata) + ' dari ' + r.jumlah + ' ulasan';
+    rating = '<span class="rate"><i class="ik ik-bintang" aria-hidden="true"></i></span> ' + formatRata(r.rata) + ' dari ' + r.jumlah + ' ulasan';
   }
 
   // jenis produk yang ada pada brand ini
@@ -1807,7 +1807,7 @@ function halamanOutfit(id) {
     const rp = ringkasanUlasan(p.id);
     let ratingItem = 'Belum ada ulasan';
     if (rp.jumlah > 0) {
-      ratingItem = '<span class="rate">★</span> ' + formatRata(rp.rata) + ' (' + rp.jumlah + ')';
+      ratingItem = '<span class="rate"><i class="ik ik-bintang" aria-hidden="true"></i></span> ' + formatRata(rp.rata) + ' (' + rp.jumlah + ')';
     }
     daftarItem += `
       <div class="it">
@@ -1820,9 +1820,9 @@ function halamanOutfit(id) {
         <div class="it-h">
           <b>${formatRupiah(p.harga)}</b>
           <div class="it-b">
-            <button class="btn" data-buy="${p.id}|Shopee">Shopee ↗</button>
-            <button class="btn line" data-buy="${p.id}|Tokopedia">Tokopedia ↗</button>
-            <button class="btn line" data-buy="${p.id}|WhatsApp">WhatsApp ↗</button>
+            <button class="btn" data-buy="${p.id}|Shopee">Shopee <i class="ik ik-panah" aria-hidden="true"></i></button>
+            <button class="btn line" data-buy="${p.id}|Tokopedia">Tokopedia <i class="ik ik-panah" aria-hidden="true"></i></button>
+            <button class="btn line" data-buy="${p.id}|WhatsApp">WhatsApp <i class="ik ik-panah" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>`;
@@ -1855,7 +1855,7 @@ function halamanOutfit(id) {
     <section class="band">
       <div class="wrap sp">
         <p class="eb">Lookbook ${acara.nama}</p>
-        <div class="row"><h2>Outfit lain untuk acara ini</h2><a class="ul" href="#/lookbook/${acara.kunci}">Lihat semua ↗</a></div><br>
+        <div class="row"><h2>Outfit lain untuk acara ini</h2><a class="ul" href="#/lookbook/${acara.kunci}">Lihat semua <i class="ik ik-panah" aria-hidden="true"></i></a></div><br>
         <div class="g3">${buatDaftarOutfit(lain)}</div>
       </div>
     </section>`;
@@ -2012,7 +2012,7 @@ function isiUlasan(jenis) {
     }
     let ukuran = '';
     if (u.sesuaiUkuran === true) {
-      ukuran = '<p class="small">✓ Ukuran sesuai tabel</p>';
+      ukuran = '<p class="small"><i class="ik ik-centang" aria-hidden="true"></i> Ukuran sesuai tabel</p>';
     } else if (u.sesuaiUkuran === false) {
       ukuran = '<p class="small">Ukuran tidak sesuai tabel</p>';
     }
@@ -2138,7 +2138,7 @@ function halamanProduk(id) {
     <section class="band">
       <div class="wrap sp">
         <p class="eb">Lookbook</p>
-        <div class="row"><h2>Dipakai dalam outfit ini</h2><a class="ul" href="#/lookbook">Semua lookbook ↗</a></div><br>
+        <div class="row"><h2>Dipakai dalam outfit ini</h2><a class="ul" href="#/lookbook">Semua lookbook <i class="ik ik-panah" aria-hidden="true"></i></a></div><br>
         <div class="g3">${buatDaftarOutfit(outfitTerkait)}</div>
       </div>
     </section>`;
@@ -2169,7 +2169,7 @@ function halamanProduk(id) {
           ${buatRatingInfo(p)}
           <div class="price">${formatRupiah(p.harga)}</div>
           <p class="small">Harga referensi dari toko brand · Diperbarui 4 Nov 2026</p>
-          <p class="small">🌿 ${p.bahan}</p>
+          <p class="small"><i class="ik ik-daun" aria-hidden="true"></i> ${p.bahan}</p>
           <hr>
           <p class="lbl">Warna: <b id="swn">${NAMA_WARNA[0]}</b></p>
           <div class="sws">${pilihanWarna}</div>
@@ -2177,11 +2177,11 @@ function halamanProduk(id) {
 
           <p class="eb" style="margin-top:18px">Belanja di toko eksternal</p>
           <div class="buy">
-            <button class="btn main" data-buy="${id}|Shopee">Beli di Shopee ↗</button>
+            <button class="btn main" data-buy="${id}|Shopee">Beli di Shopee <i class="ik ik-panah" aria-hidden="true"></i></button>
             <button class="${kelasFav}" data-fav="${id}" aria-label="Simpan ke favorit">${IKON_HATI}</button>
             <div class="alt">
-              <button class="btn" data-buy="${id}|Tokopedia">Tokopedia ↗</button>
-              <button class="btn" data-buy="${id}|WhatsApp">WhatsApp (WA) ↗</button>
+              <button class="btn" data-buy="${id}|Tokopedia">Tokopedia <i class="ik ik-panah" aria-hidden="true"></i></button>
+              <button class="btn" data-buy="${id}|WhatsApp">WhatsApp (WA) <i class="ik ik-panah" aria-hidden="true"></i></button>
             </div>
             <div class="alt kolrow">
               <button class="${kelasSimpan}" data-kol-add="${id}">Simpan ke koleksi</button>
@@ -2201,14 +2201,14 @@ function halamanProduk(id) {
         <div>
           <h3>Cara Perawatan</h3>
           ${buatDaftarPerawatan(p)}
-          <p class="small" style="margin-top:8px"><a class="ul" href="#/inspirasi/${artikelPerawatan(p)}">Baca artikel perawatan ↗</a></p>
+          <p class="small" style="margin-top:8px"><a class="ul" href="#/inspirasi/${artikelPerawatan(p)}">Baca artikel perawatan <i class="ik ik-panah" aria-hidden="true"></i></a></p>
         </div>
       </div>
     </div>
 
     <section class="wrap sp">
       <p class="eb">Inspirasi padu padan</p>
-      <div class="row"><h2>Cocok Dipadukan Dengan</h2><a class="ul" href="#/lookbook">Lihat lookbook →</a></div><br>
+      <div class="row"><h2>Cocok Dipadukan Dengan</h2><a class="ul" href="#/lookbook">Lihat lookbook <i class="ik ik-panah-kanan" aria-hidden="true"></i></a></div><br>
       <div class="g4">${buatDaftarKartu(produkPadu)}</div>
     </section>
     ${bagianOutfit}
@@ -2303,7 +2303,7 @@ function halamanFavorit() {
           <p class="eb">Favorit</p>
           <h1>Favoritmu, tersimpan.</h1>
           <p>${keterangan}</p>
-          <p class="small" style="margin-top:6px">Ingin mengelompokkan produk, outfit, dan artikel? <a class="ul" href="#/koleksi">Buat koleksi ↗</a></p>
+          <p class="small" style="margin-top:6px">Ingin mengelompokkan produk, outfit, dan artikel? <a class="ul" href="#/koleksi">Buat koleksi <i class="ik ik-panah" aria-hidden="true"></i></a></p>
         </div>
         ${tombolHapus}
       </div>
@@ -2443,7 +2443,7 @@ function halamanTentang() {
           <div>
             <h2>Nilai &amp; komitmen</h2>
             <p>Kami berkomitmen menampilkan informasi yang jujur: bahan, ukuran, dan harga referensi ditampilkan apa adanya. Stylora tidak memproses pembayaran; setiap transaksi mengikuti ketentuan toko pilihanmu.</p>
-            <a class="btn line" href="#/wanita">Mulai jelajahi ↗</a>
+            <a class="btn line" href="#/wanita">Mulai jelajahi <i class="ik ik-panah" aria-hidden="true"></i></a>
           </div>
         </div>
       </section>

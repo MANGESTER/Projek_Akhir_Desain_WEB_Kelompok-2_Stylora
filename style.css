@@ -7,11 +7,11 @@
   --btn: #6c715a;
   --dark: #3f4631;
   --ink: #25261f;
-  --mut: #74756b;
+  --mut: #66675e;
   --line: #dedbd2;
-  --gold: #9a7b4f;
-  --serif: 'Lora', Georgia, serif;
-  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --gold: #816742;
+  --font-judul: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --font-teks: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
 }
 
 * {
@@ -24,7 +24,7 @@ html {
 }
 
 body {
-  font: 400 14px/1.6 var(--sans);
+  font: 400 14px/1.6 var(--font-teks);
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -57,17 +57,7 @@ h1,
 h2,
 h3,
 .logo {
-  font-family: var(--serif);
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-h1 {
-  font-size: 56px;
-}
-
-h2 {
-  font-size: 38px;
+  font-family: var(--font-judul);
 }
 
 h3 {
@@ -92,7 +82,6 @@ h3 {
 
 .eb {
   font-size: 11px;
-  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--mut);
   margin-bottom: 10px;
@@ -132,9 +121,6 @@ h3 {
   background: var(--btn);
   color: #fff;
   padding: 13px 24px;
-  font-size: 13px;
-  font-weight: 500;
-  transition: .2s;
 }
 
 .btn:hover {
@@ -183,7 +169,6 @@ h3 {
 
 .logo {
   font-size: 26px;
-  letter-spacing: -.01em;
 }
 
 #menu {
@@ -354,7 +339,6 @@ figcaption {
 
 .tab.on {
   color: var(--olive);
-  font-weight: 600;
   border-color: var(--olive);
 }
 
@@ -440,7 +424,6 @@ figcaption {
 }
 
 .nm {
-  font-weight: 500;
   font-size: 15px;
   display: block;
   margin: 2px 0;
@@ -588,7 +571,6 @@ figcaption {
 
 .price {
   font-size: 26px;
-  font-weight: 500;
   margin: 14px 0 2px;
 }
 
@@ -698,8 +680,7 @@ figcaption {
 }
 
 .details h3 {
-  font-family: var(--sans);
-  font-weight: 500;
+  font-family: var(--font-teks);
   font-size: 17px;
   margin-bottom: 14px;
 }
@@ -745,7 +726,7 @@ tr.on td {
 }
 
 .big {
-  font-family: var(--serif);
+  font-family: var(--font-judul);
   font-size: 52px;
   line-height: 1;
 }
@@ -807,8 +788,7 @@ tr.on td {
 }
 
 blockquote {
-  font-family: var(--serif);
-  font-size: 22px;
+  font-family: var(--font-judul);
   margin: 32px 0;
   padding-left: 20px;
   border-left: 2px solid var(--olive);
@@ -822,9 +802,7 @@ blockquote {
 
 .about h2 {
   color: var(--olive);
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 30px;
+  font-family: var(--font-teks);
   margin-bottom: 14px;
 }
 
@@ -1381,7 +1359,6 @@ select:focus {
   }
 }
 
-
 /* ===== Tambahan: koleksi pribadi, brand, lookbook, ulasan, dan filter budget ===== */
 
 /* Kartu produk: bahan, rating, dan tombol simpan ke koleksi */
@@ -1779,7 +1756,7 @@ select:focus {
 .uform input:not([type="hidden"]),
 .uform textarea,
 .uform select {
-  font-family: var(--sans);
+  font-family: var(--font-teks);
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -1917,4 +1894,193 @@ select:focus {
   #menu a.m-only {
     display: block;
   }
+}
+
+/* ===== Gaya tipografi terinspirasi Adidas =====
+   Ciri khasnya: font sans geometris, judul TEBAL huruf kapital dengan jarak huruf rapat,
+   tombol huruf kapital, dan teks hitam yang tegas.
+   Font asli Adidas (AdiNeue) berlisensi milik Adidas, jadi dipakai Montserrat yang mirip.
+   Untuk ganti font: ubah --font-judul dan --font-teks di bagian :root paling atas. */
+
+/* Judul besar: tebal, kapital, rapat */
+h1,
+h2 {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: 48px;
+}
+
+h2 {
+  font-size: 32px;
+}
+
+/* Judul kecil (nama kartu, subjudul): tebal, huruf biasa */
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Logo: huruf kecil tebal dan rapat */
+.logo {
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+/* Label kecil di atas judul */
+.eb {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* Tombol: kapital, tebal, jarak huruf lebar */
+.btn {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Menu dan tab */
+#menu a {
+  font-weight: 600;
+}
+
+.tab {
+  font-weight: 600;
+}
+
+.tab.on {
+  font-weight: 700;
+}
+
+/* Nama dan harga produk */
+.nm {
+  font-weight: 600;
+}
+
+.pr {
+  font-weight: 700;
+}
+
+/* Elemen yang tadinya memakai gaya sendiri */
+.about h2 {
+  font-weight: 800;
+  font-size: 26px;
+}
+
+.details h3 {
+  font-weight: 700;
+}
+
+.big {
+  font-weight: 800;
+}
+
+blockquote {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.price {
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  h1 {
+    font-size: 38px;
+  }
+
+  h2 {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 760px) {
+  h1 {
+    font-size: 30px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+}
+
+/* Kolom grid tetap sama lebar walau teks panjang (Montserrat lebih lebar dari font biasa) */
+.g3 > *,
+.g4 > * {
+  min-width: 0;
+}
+
+.card {
+  overflow-wrap: anywhere;
+}
+
+/* ===== Ikon (pengganti simbol teks) =====
+   Simbol seperti ★ ↗ ✓ ☰ tidak ada di font Montserrat, sehingga browser memakai font
+   sistem yang bentuknya berbeda-beda. Ikon di bawah memakai gambar SVG yang diwarnai
+   dengan "color" teks di sekitarnya, jadi bentuknya sama di semua perangkat.
+   Pemakaian di HTML: <i class="ik ik-panah" aria-hidden="true"></i> */
+.ik {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.ik-bintang,
+.ik-bintang-kosong {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 1px;
+}
+
+.ik-bintang {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z'/%3E%3C/svg%3E");
+}
+
+.ik-bintang-kosong {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='1.8' stroke-linejoin='round' d='M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='1.8' stroke-linejoin='round' d='M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z'/%3E%3C/svg%3E");
+}
+
+.ik-panah {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2.4' stroke-linecap='square' d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2.4' stroke-linecap='square' d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
+}
+
+.ik-panah-kanan {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2.4' stroke-linecap='square' d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2.4' stroke-linecap='square' d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+
+.ik-centang {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E");
+}
+
+.ik-daun {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c2-5 5-8 9-10'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c2-5 5-8 9-10'/%3E%3C/svg%3E");
+}
+
+.ik-menu {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2.2' stroke-linecap='round' d='M3 7h18M3 12h18M3 17h18'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2.2' stroke-linecap='round' d='M3 7h18M3 12h18M3 17h18'/%3E%3C/svg%3E");
 }
