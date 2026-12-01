@@ -103,3 +103,32 @@ Catatan teknis pembaruan ini:
 - **Kontras warna.** `--mut` (teks abu) diubah dari `#74756b` ke `#66675e`, dan `--gold` (bintang rating) dari `#9a7b4f` ke `#816742`, supaya lolos standar aksesibilitas WCAG AA (rasio kontras minimal 4,5:1) di semua latar. Untuk mengembalikan warna lama, ubah kedua variabel itu di bagian `:root`.
 - **Logo.** Teks logo di header disamakan dengan footer: huruf kecil `stylora.` (sesuai mockup dan favicon).
 - **CSS dirapikan.** Deklarasi lama yang sudah ditimpa blok tipografi (misalnya `h1 { font-size: 56px }` yang tertimpa 48px) dihapus, sehingga setiap properti hanya didefinisikan sekali.
+
+## Pilihan warna di halaman produk
+- **Perilaku sekarang:** memilih warna mengganti teks "Warna: …", tanda warna terpilih, dan ikut terbawa ke modal "Beli di…". **Foto tidak berganti** karena setiap produk baru punya satu foto. Agar pengunjung tidak mengira fiturnya rusak, muncul keterangan "Foto menampilkan satu warna saja. Warna … bisa dilihat langsung di toko." (tidak muncul untuk warna pertama, yaitu warna yang ada di foto).
+- **Agar foto ikut berganti:** siapkan foto produk untuk tiap warna di folder `img/`, lalu isi `WARNA_PRODUK` di `data.js`. Contoh:
+  ```js
+  const WARNA_PRODUK = {
+    w1: [
+      { nama: "Natural Oat", hex: "#d6cbb4", gambar: "pdp-main" },
+      { nama: "Sage",        hex: "#8f957a", gambar: "w1-sage" },   // img/w1-sage.jpg
+      { nama: "Gading",      hex: "#f1eee6", gambar: "" }           // tanpa foto -> tampil keterangan
+    ]
+  };
+  ```
+  `hex` adalah warna bulatan, `gambar` adalah nama file tanpa `.jpg`. Produk yang tidak ditulis di `WARNA_PRODUK` tetap memakai daftar umum (`NAMA_WARNA`) sebanyak `jumlahWarna`.
+- **Panduan lengkap** (sumber foto, ukuran, daftar 60 nama file): lihat `PANDUAN-FOTO-WARNA.md`. **Templat siap salin** untuk 29 produk: `template-warna-produk.js` (tidak dimuat oleh `index.html`, hanya bahan salinan).
+- Isian `WARNA_PRODUK` yang kurang lengkap dilengkapi otomatis supaya halaman tidak rusak: daftar kosong memakai daftar umum, `nama`/`hex` yang lupa diisi diberi nilai bawaan, dan `.jpg` yang tidak sengaja ikut tertulis di `gambar` dibuang. Yang tidak bisa dikoreksi otomatis adalah huruf besar/kecil nama file (`W1-Sage.jpg` ≠ `w1-sage.jpg`) dan tanda baca yang salah di `data.js` (koma, kurung).
+- Jika `gambar` diisi tetapi file fotonya belum ada, foto tidak berganti dan muncul keterangan "Foto warna … belum tersedia". Di konsol browser (F12) akan tercatat pesan `Failed to load resource` untuk file itu; ini wajar dan hilang setelah file fotonya ditambahkan.
+- Semua 29 produk sudah punya warna sendiri di `WARNA_PRODUK` (warna pertama = warna pada foto utama, sisanya varian earth tone dari palet: krem `#f4e4ca`, terakota `#8b4c2d`, abu slate `#87908f`, zaitun `#6e7049`, arang `#2a2d32`, zaitun gelap `#413d24`). Daftar umum `WARNA`/`NAMA_WARNA` hanya cadangan.
+
+## Perbaikan aksesibilitas & struktur (audit terakhir)
+- Heading footer diubah dari `<h4>` menjadi `<h3>` agar urutan level tidak melompat (h2 → h4). Tampilan tidak berubah.
+- Nama dan rating di kartu ulasan memakai `<div class="rv-top">` (bukan `<header>`), supaya halaman hanya punya satu landmark `header`.
+- Breadcrumb diberi `aria-label="Jejak halaman"` agar dibedakan dari menu utama oleh pembaca layar.
+- Tombol "Cari", link "Favorit"/"Koleksiku", dan link bergaris bawah (`.ul`) diperluas area sentuhnya sekitar 10px ke atas dan bawah lewat elemen `::after` transparan (di bagian bawah `style.css`), tanpa mengubah tampilan.
+- Catatan: beberapa halaman masih punya judul `h3` (kartu, bagian "Detail & Bahan") yang muncul sebelum ada `h2`. Ini tidak merusak fungsi dan hanya soal urutan heading untuk pembaca layar.
+
+
+## Foto per warna
+Setiap pilihan warna produk punya foto sendiri di `img/` (`kodeProduk-namawarna.jpg`). Foto dibuat dengan mewarnai ulang foto utama (simulasi), jadi sebaiknya diganti foto asli bila tersedia.

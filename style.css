@@ -744,7 +744,7 @@ tr.on td {
   padding: 20px;
 }
 
-.rv header {
+.rv .rv-top {
   display: flex;
   justify-content: space-between;
   font-size: 13px;
@@ -881,9 +881,11 @@ blockquote {
   padding-bottom: 40px;
 }
 
-.foot h4 {
+.foot h3 {
   font-size: 12px;
   margin-bottom: 12px;
+  letter-spacing: 0;
+  line-height: 1.6;
 }
 
 .foot-in a:not(.logo) {
@@ -2083,4 +2085,26 @@ blockquote {
 .ik-menu {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2.2' stroke-linecap='round' d='M3 7h18M3 12h18M3 17h18'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='black' fill='none' stroke-width='2.2' stroke-linecap='round' d='M3 7h18M3 12h18M3 17h18'/%3E%3C/svg%3E");
+}
+
+/* ===== Area sentuh lebih luas (tanpa mengubah tampilan) =====
+   Tombol "Cari", "Favorit", dan link bergaris bawah tingginya hanya 21-23px, terlalu kecil untuk jari.
+   Elemen ::after transparan di bawah ini memperluas area yang bisa disentuh ke atas dan ke bawah. */
+#sbtn,
+.favlink,
+.acts a,
+.ul {
+  position: relative;
+}
+
+#sbtn::after,
+.favlink::after,
+.acts a::after,
+.ul::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  bottom: -10px;
 }

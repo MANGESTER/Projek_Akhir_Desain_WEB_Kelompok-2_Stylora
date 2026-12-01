@@ -970,13 +970,75 @@ function bukaModalUlasan(id) {
 
 // ===== 4. KOMPONEN HTML (dipakai di banyak halaman) =====
 
+// Daftar warna sebuah produk: memakai WARNA_PRODUK bila isinya benar, kalau tidak memakai daftar umum.
+// Isian yang kurang lengkap dilengkapi otomatis supaya halaman tidak rusak.
+function warnaProduk(p) {
+  const isian = WARNA_PRODUK[p.id];
+
+  // Hanya dipakai bila berupa daftar yang tidak kosong
+  if (Array.isArray(isian) && isian.length > 0) {
+    const hasil = [];
+    for (let i = 0; i < isian.length; i++) {
+      const w = isian[i] || {};
+      // ".jpg" yang tidak sengaja ikut tertulis di nama file dibuang
+      const gambar = String(w.gambar || '').replace(/\.jpe?g$/i, '');
+      hasil.push({
+        nama: w.nama || 'Warna ' + (i + 1),
+        hex: w.hex || '#cccccc',
+        gambar: gambar
+      });
+    }
+    return hasil;
+  }
+
+  const daftar = [];
+  for (let i = 0; i < p.jumlahWarna; i++) {
+    daftar.push({ nama: NAMA_WARNA[i], hex: WARNA[i], gambar: '' });
+  }
+  return daftar;
+}
+
+// Foto yang terakhir diminta (agar klik beruntun tidak menampilkan foto yang salah)
+let fotoTerakhir = '';
+
+// Ganti foto utama di halaman produk dengan efek memudar.
+// Fotonya dimuat dulu; kalau file-nya tidak ada, fungsiGagal (opsional) dijalankan
+// dan foto yang tampil tidak diubah.
+function gantiFotoUtama(alamat, fungsiGagal) {
+  const foto = ambil('#main');
+  fotoTerakhir = alamat;
+  if (!foto || foto.getAttribute('src') === alamat) {
+    return;
+  }
+
+  const uji = new Image();
+  uji.onload = function () {
+    if (alamat !== fotoTerakhir) {
+      return;      // sudah ada permintaan foto yang lebih baru
+    }
+    foto.classList.add('pudar');
+    setTimeout(function () {
+      foto.src = alamat;
+      foto.classList.remove('pudar');
+    }, 200);
+  };
+  uji.onerror = function () {
+    if (alamat === fotoTerakhir && fungsiGagal) {
+      fungsiGagal();
+    }
+  };
+  uji.src = alamat;
+}
+
+
 // Titik warna + teks "3 pilihan warna"
 function buatTitikWarna(p) {
+  const daftar = warnaProduk(p);
   let html = '';
-  for (let i = 0; i < p.jumlahWarna; i++) {
-    html += '<i style="background:' + WARNA[i] + '"></i>';
+  for (let i = 0; i < daftar.length; i++) {
+    html += '<i style="background:' + daftar[i].hex + '"></i>';
   }
-  return html + '<span>' + p.jumlahWarna + ' pilihan warna</span>';
+  return html + '<span>' + daftar.length + ' pilihan warna</span>';
 }
 
 // Gabungkan banyak kartu produk menjadi satu teks HTML
@@ -1709,7 +1771,7 @@ function halamanDetailBrand(slug) {
 
   const html = `
     <div class="wrap">
-      <nav class="crumb"><a href="#/">Beranda</a> › <a href="#/brand">Brand</a> › ${b.nama}</nav>
+      <nav class="crumb" aria-label="Jejak halaman"><a href="#/">Beranda</a> › <a href="#/brand">Brand</a> › ${b.nama}</nav>
     </div>
     <section class="wrap pagehead" style="padding-top:12px">
       <p class="eb">Brand lokal</p>
@@ -1868,7 +1930,7 @@ function halamanOutfit(id) {
 
   const html = `
     <div class="wrap">
-      <nav class="crumb"><a href="#/">Beranda</a> › <a href="#/lookbook">Lookbook</a> › <a href="#/lookbook/${acara.kunci}">${acara.nama}</a> › ${o.judul}</nav>
+      <nav class="crumb" aria-label="Jejak halaman"><a href="#/">Beranda</a> › <a href="#/lookbook">Lookbook</a> › <a href="#/lookbook/${acara.kunci}">${acara.nama}</a> › ${o.judul}</nav>
 
       <div class="pdp">
         <div class="gal"><img class="og" src="img/${o.id}.jpg" alt="${o.judul}"></div>
@@ -2018,7 +2080,7 @@ function isiUlasan(jenis) {
     }
     html += `
       <div class="rv">
-        <header><b>${bersihkanTeks(u.nama)}${tandaku}</b><span class="rate">${bintangHTML(u.bintang)}</span></header>
+        <div class="rv-top"><b>${bersihkanTeks(u.nama)}${tandaku}</b><span class="rate">${bintangHTML(u.bintang)}</span></div>
         <p class="small">${bersihkanTeks(u.tanggal)} · ${bersihkanTeks(u.varian)}</p>
         <p>${bersihkanTeks(u.teks)}</p>
         ${ukuran}
@@ -2075,8 +2137,13 @@ function halamanProduk(id) {
   const daftarUkuran = ukuranUntuk(p);
   const berukuran = daftarUkuran.length > 0;
 
+  const daftarWarna = warnaProduk(p);
+
   // --- Galeri foto (galeri lengkap hanya dimiliki produk w1) ---
   let gambarUtama = id;
+  if (daftarWarna[0].gambar !== '') {
+    gambarUtama = daftarWarna[0].gambar;
+  }
   let thumbnail = '';
   if (id === 'w1') {
     gambarUtama = 'pdp-main';
@@ -2105,12 +2172,13 @@ function halamanProduk(id) {
 
   // --- Pilihan warna ---
   let pilihanWarna = '';
-  for (let i = 0; i < p.jumlahWarna; i++) {
+  for (let i = 0; i < daftarWarna.length; i++) {
     let kelas = 'sw';
     if (i === 0) {
       kelas = 'sw on';
     }
-    pilihanWarna += '<button class="' + kelas + '" data-sw="' + NAMA_WARNA[i] + '" style="background:' + WARNA[i] + '" aria-label="' + NAMA_WARNA[i] + '"></button>';
+    pilihanWarna += '<button class="' + kelas + '" data-sw="' + daftarWarna[i].nama + '" data-gambar="' + daftarWarna[i].gambar +
+      '" style="background:' + daftarWarna[i].hex + '" aria-label="' + daftarWarna[i].nama + '" title="' + daftarWarna[i].nama + '"></button>';
   }
 
   // --- Pilihan ukuran (pakaian dan sepatu) ---
@@ -2155,11 +2223,11 @@ function halamanProduk(id) {
 
   const html = `
     <div class="wrap">
-      <nav class="crumb"><a href="#/">Beranda</a> › <a href="#/${p.kategori}">${NAMA_KATEGORI[p.kategori]}</a> › ${p.sub} › ${p.nama}</nav>
+      <nav class="crumb" aria-label="Jejak halaman"><a href="#/">Beranda</a> › <a href="#/${p.kategori}">${NAMA_KATEGORI[p.kategori]}</a> › ${p.sub} › ${p.nama}</nav>
 
       <div class="pdp">
         <div class="gal">
-          <img id="main" src="img/${gambarUtama}.jpg" alt="${p.nama}">
+          <img id="main" src="img/${gambarUtama}.jpg" data-asal="img/${gambarUtama}.jpg" alt="${p.nama}" onerror="this.onerror=null;this.src='img/${id}.jpg'">
           ${thumbnail}
         </div>
 
@@ -2171,8 +2239,9 @@ function halamanProduk(id) {
           <p class="small">Harga referensi dari toko brand · Diperbarui 4 Nov 2026</p>
           <p class="small"><i class="ik ik-daun" aria-hidden="true"></i> ${p.bahan}</p>
           <hr>
-          <p class="lbl">Warna: <b id="swn">${NAMA_WARNA[0]}</b></p>
+          <p class="lbl">Warna: <b id="swn">${daftarWarna[0].nama}</b></p>
           <div class="sws">${pilihanWarna}</div>
+          <p class="small" id="swcat" aria-live="polite"></p>
           ${pilihanUkuran}
 
           <p class="eb" style="margin-top:18px">Belanja di toko eksternal</p>
@@ -2264,7 +2333,7 @@ function halamanArtikel(id) {
   const html = `
     <div class="wrap bare">
       <article class="article">
-        <nav class="crumb"><a href="#/inspirasi">Inspirasi Gaya</a> › ${artikel.judul}</nav>
+        <nav class="crumb" aria-label="Jejak halaman"><a href="#/inspirasi">Inspirasi Gaya</a> › ${artikel.judul}</nav>
         <p class="eb">${artikel.topik}</p>
         <h1>${artikel.judul}</h1>
         <p class="mut" style="margin-top:12px">${artikel.deskripsi}</p>
@@ -2400,7 +2469,7 @@ function halamanDetailKoleksi(id) {
 
   const html = `
     <div class="wrap">
-      <nav class="crumb"><a href="#/">Beranda</a> › <a href="#/koleksi">Koleksiku</a> › ${bersihkanTeks(k.nama)}</nav>
+      <nav class="crumb" aria-label="Jejak halaman"><a href="#/">Beranda</a> › <a href="#/koleksi">Koleksiku</a> › ${bersihkanTeks(k.nama)}</nav>
     </div>
     <section class="wrap pagehead" style="padding-top:12px">
       <div class="row">
@@ -2671,6 +2740,29 @@ document.addEventListener('click', function (e) {
   if (el) {
     aktifkanSatu(ambilSemua('[data-sw]'), el);
     ambil('#swn').textContent = el.dataset.sw;
+
+    const catatan = ambil('#swcat');
+    if (el.dataset.gambar !== '') {
+      // Warna ini punya foto sendiri: ganti foto utama
+      catatan.textContent = '';
+      gantiFotoUtama('img/' + el.dataset.gambar + '.jpg', function () {
+        // File fotonya belum ada: kembali ke foto awal dan beri keterangan
+        if (!el.classList.contains('on')) {
+          return;
+        }
+        gantiFotoUtama(ambil('#main').dataset.asal);
+        catatan.textContent = 'Foto warna ' + el.dataset.sw + ' belum tersedia. Warna ini bisa dilihat langsung di toko.';
+      });
+    } else if (el === ambilSemua('[data-sw]')[0]) {
+      // Warna pertama = warna pada foto awal: kembali ke foto awal tanpa keterangan
+      gantiFotoUtama(ambil('#main').dataset.asal);
+      catatan.textContent = '';
+    } else {
+      // Tidak ada foto untuk warna ini: kembali ke foto awal dan beri keterangan
+      gantiFotoUtama(ambil('#main').dataset.asal);
+      catatan.textContent = 'Foto menampilkan satu warna saja. Warna ' + el.dataset.sw + ' bisa dilihat langsung di toko.';
+    }
+    aktifkanSatu(ambilSemua('[data-thumb]'), null);
     return;
   }
 
@@ -2689,12 +2781,7 @@ document.addEventListener('click', function (e) {
   // Ganti foto utama dengan efek pudar
   el = target.closest('[data-thumb]');
   if (el) {
-    const foto = ambil('#main');
-    foto.classList.add('pudar');
-    setTimeout(function () {
-      foto.src = 'img/' + el.dataset.thumb + '.jpg';
-      foto.classList.remove('pudar');
-    }, 200);
+    gantiFotoUtama('img/' + el.dataset.thumb + '.jpg');
     aktifkanSatu(ambilSemua('[data-thumb]'), el);
     return;
   }

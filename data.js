@@ -15,14 +15,207 @@ const NAMA_LABEL = {
   "pilihan": "Pilihan Kami"
 };
 
-const WARNA = ["#d6cbb4","#8f957a","#f1eee6","#2f3128","#a38f73"];
-const NAMA_WARNA = ["Natural Oat","Sage","Gading","Arang","Cokelat"];
+const WARNA = ["#f4e4ca","#6e7049","#8b4c2d","#2a2d32","#87908f"];
+const NAMA_WARNA = ["Krem","Zaitun","Terakota","Arang","Abu Slate"];
 
 // Link toko (placeholder: halaman pencarian marketplace)
 const TOKO = {
   "Shopee": "https://shopee.co.id/search?keyword=",
   "Tokopedia": "https://www.tokopedia.com/search?q=",
   "WhatsApp": "https://wa.me/?text="
+};
+
+// Warna per produk (opsional).
+// Kalau sebuah produk TIDAK ditulis di sini, dipakai daftar umum WARNA/NAMA_WARNA di atas
+// sebanyak "jumlahWarna" (tanpa foto per warna).
+// Kalau ditulis di sini, setiap warna punya: nama, hex (warna bulatan), dan gambar (opsional).
+// "gambar" = nama file di folder img/ TANPA ".jpg" (kalau ".jpg" ikut tertulis, tetap terbaca). Bila diisi, foto utama akan berganti
+// saat warna itu dipilih. Bila dikosongkan (''), foto tidak berganti dan pengunjung diberi
+// keterangan bahwa warna itu bisa dilihat di toko. Bila "gambar" diisi tetapi file-nya belum
+// ada di folder img/, hasilnya sama (foto tidak berganti + keterangan), jadi aman diisi lebih dulu.
+// Contoh (hapus tanda // di depannya, lalu simpan fotonya sebagai img/w1-sage.jpg dst.):
+// w1: [
+//   { nama: "Natural Oat", hex: "#d6cbb4", gambar: "pdp-main" },
+//   { nama: "Sage",        hex: "#8f957a", gambar: "w1-sage" },
+//   { nama: "Gading",      hex: "#f1eee6", gambar: "" }
+// ]
+const WARNA_PRODUK = {
+  // Kemeja Linen Relaxed
+  w1: [
+    { nama: "Krem Linen", hex: "#eee4d0", gambar: "pdp-main" },
+    { nama: "Zaitun", hex: "#6e7049", gambar: "w1-zaitun" },
+    { nama: "Terakota", hex: "#8b4c2d", gambar: "w1-terakota" }
+  ],
+  // Kemeja Pita Putih
+  w2: [
+    { nama: "Gading", hex: "#f5efe4", gambar: "w2" },
+    { nama: "Krem Pasir", hex: "#e6d2b0", gambar: "w2-krem-pasir" },
+    { nama: "Terakota", hex: "#8b4c2d", gambar: "w2-terakota" },
+    { nama: "Zaitun Gelap", hex: "#413d24", gambar: "w2-zaitun-gelap" }
+  ],
+  // Celana Wide Leg
+  w3: [
+    { nama: "Khaki Pasir", hex: "#b9a584", gambar: "w3" },
+    { nama: "Zaitun", hex: "#6e7049", gambar: "w3-zaitun" }
+  ],
+  // Kemeja Garis Halus
+  w4: [
+    { nama: "Abu Slate", hex: "#87908f", gambar: "w4" },
+    { nama: "Krem Garis", hex: "#e3d3b5", gambar: "w4-krem-garis" },
+    { nama: "Zaitun", hex: "#6e7049", gambar: "w4-zaitun" }
+  ],
+  // Jas Jaket Panjang
+  w5: [
+    { nama: "Taupe", hex: "#b5a08c", gambar: "w5" },
+    { nama: "Cokelat Kopi", hex: "#5b4030", gambar: "w5-cokelat-kopi" },
+    { nama: "Zaitun Gelap", hex: "#413d24", gambar: "w5-zaitun-gelap" },
+    { nama: "Arang", hex: "#2a2d32", gambar: "w5-arang" }
+  ],
+  // Rok Midi Satin
+  w6: [
+    { nama: "Champagne", hex: "#e6d3b8", gambar: "w6" },
+    { nama: "Cokelat Mocha", hex: "#5e3a28", gambar: "w6-cokelat-mocha" }
+  ],
+  // Hijab Voal Polos
+  w7: [
+    { nama: "Nude Pasir", hex: "#dcc0a8", gambar: "w7" },
+    { nama: "Terakota", hex: "#8b4c2d", gambar: "w7-terakota" },
+    { nama: "Zaitun", hex: "#6e7049", gambar: "w7-zaitun" }
+  ],
+  // Set Kemeja & Rok
+  w8: [
+    { nama: "Sage", hex: "#98a58a", gambar: "w8" },
+    { nama: "Krem", hex: "#e8d6b5", gambar: "w8-krem" },
+    { nama: "Terakota", hex: "#8b4c2d", gambar: "w8-terakota" },
+    { nama: "Zaitun Gelap", hex: "#413d24", gambar: "w8-zaitun-gelap" }
+  ],
+  // Celana Pleats Wide Leg
+  p1: [
+    { nama: "Khaki", hex: "#b3a083", gambar: "p1" },
+    { nama: "Zaitun", hex: "#6e7049", gambar: "p1-zaitun" },
+    { nama: "Cokelat Mocha", hex: "#5e3a28", gambar: "p1-cokelat-mocha" }
+  ],
+  // Rok Linen A-Line
+  p2: [
+    { nama: "Krem Linen", hex: "#e9dcc3", gambar: "p2" },
+    { nama: "Terakota", hex: "#8b4c2d", gambar: "p2-terakota" },
+    { nama: "Zaitun", hex: "#6e7049", gambar: "p2-zaitun" },
+    { nama: "Abu Slate", hex: "#87908f", gambar: "p2-abu-slate" }
+  ],
+  // Kaos Katun Everyday
+  m1: [
+    { nama: "Zaitun", hex: "#6e7049", gambar: "m1" },
+    { nama: "Krem", hex: "#f4e4ca", gambar: "m1-krem" },
+    { nama: "Terakota", hex: "#8b4c2d", gambar: "m1-terakota" }
+  ],
+  // Setelan Kemeja & Celana
+  m2: [
+    { nama: "Cokelat Tua", hex: "#5a3a2b", gambar: "m2" },
+    { nama: "Zaitun Gelap", hex: "#413d24", gambar: "m2-zaitun-gelap" },
+    { nama: "Terakota", hex: "#8b4c2d", gambar: "m2-terakota" },
+    { nama: "Arang", hex: "#2a2d32", gambar: "m2-arang" }
+  ],
+  // Celana Pleats Krem
+  m3: [
+    { nama: "Krem", hex: "#eadcc0", gambar: "m3" },
+    { nama: "Khaki Pasir", hex: "#b9a584", gambar: "m3-khaki-pasir" }
+  ],
+  // Celana Hitam Slim
+  m4: [
+    { nama: "Arang", hex: "#2a2d32", gambar: "m4" },
+    { nama: "Zaitun Gelap", hex: "#413d24", gambar: "m4-zaitun-gelap" },
+    { nama: "Cokelat Tua", hex: "#4a3426", gambar: "m4-cokelat-tua" }
+  ],
+  // Kemeja Resort Cokelat
+  m5: [
+    { nama: "Cokelat Tua", hex: "#4a3a32", gambar: "m5" },
+    { nama: "Terakota", hex: "#8b4c2d", gambar: "m5-terakota" },
+    { nama: "Zaitun", hex: "#6e7049", gambar: "m5-zaitun" },
+    { nama: "Krem", hex: "#f4e4ca", gambar: "m5-krem" }
+  ],
+  // Kemeja Tekstur Hitam
+  m6: [
+    { nama: "Arang", hex: "#23262a", gambar: "m6" },
+    { nama: "Zaitun Gelap", hex: "#413d24", gambar: "m6-zaitun-gelap" }
+  ],
+  // Hoodie Black
+  m7: [
+    { nama: "Arang", hex: "#26282b", gambar: "m7" },
+    { nama: "Zaitun Gelap", hex: "#413d24", gambar: "m7-zaitun-gelap" },
+    { nama: "Cokelat Tua", hex: "#4a3426", gambar: "m7-cokelat-tua" }
+  ],
+  // Jaket Kemeja Suede
+  m8: [
+    { nama: "Cokelat Suede", hex: "#5b4332", gambar: "m8" },
+    { nama: "Karamel", hex: "#a8683f", gambar: "m8-karamel" },
+    { nama: "Zaitun", hex: "#6e7049", gambar: "m8-zaitun" },
+    { nama: "Arang", hex: "#2a2d32", gambar: "m8-arang" }
+  ],
+  // Tas Tote Kanvas
+  a1: [
+    { nama: "Krem & Karamel", hex: "#eadfc8", gambar: "a1" },
+    { nama: "Zaitun", hex: "#6e7049", gambar: "a1-zaitun" },
+    { nama: "Arang", hex: "#2a2d32", gambar: "a1-arang" }
+  ],
+  // Sepatu Derby Kulit
+  a2: [
+    { nama: "Cokelat Tua", hex: "#5a2f1c", gambar: "a2" },
+    { nama: "Cognac", hex: "#8b4c2d", gambar: "a2-cognac" },
+    { nama: "Tan", hex: "#b07a4a", gambar: "a2-tan" },
+    { nama: "Arang", hex: "#2a2d32", gambar: "a2-arang" }
+  ],
+  // Jam Tangan Klasik
+  a3: [
+    { nama: "Steel Arang", hex: "#4a4d52", gambar: "a3" },
+    { nama: "Perunggu", hex: "#9a7549", gambar: "a3-perunggu" }
+  ],
+  // Tas Bahu Satin
+  a4: [
+    { nama: "Krem", hex: "#efe6d3", gambar: "a4" },
+    { nama: "Terakota", hex: "#8b4c2d", gambar: "a4-terakota" },
+    { nama: "Zaitun", hex: "#6e7049", gambar: "a4-zaitun" }
+  ],
+  // Sneakers Hitam Putih
+  a5: [
+    { nama: "Hitam-Putih", hex: "#2a2d32", gambar: "a5" },
+    { nama: "Hitam-Krem", hex: "#e6d3b0", gambar: "a5-hitam-krem" },
+    { nama: "Hitam-Zaitun", hex: "#6e7049", gambar: "a5-hitam-zaitun" },
+    { nama: "Hitam-Abu Slate", hex: "#87908f", gambar: "a5-hitam-abu-slate" }
+  ],
+  // Kalung Bunga Rose Gold
+  a6: [
+    { nama: "Rose Gold", hex: "#c9917a", gambar: "a6" },
+    { nama: "Emas", hex: "#bf9b4a", gambar: "a6-emas" }
+  ],
+  // Cincin Kepang Rose Gold
+  a7: [
+    { nama: "Rose Gold", hex: "#c9917a", gambar: "a7" },
+    { nama: "Emas", hex: "#bf9b4a", gambar: "a7-emas" },
+    { nama: "Perak Doff", hex: "#b8b8b4", gambar: "a7-perak-doff" }
+  ],
+  // Flat Shoes Putih
+  a8: [
+    { nama: "Gading", hex: "#f1ece0", gambar: "a8" },
+    { nama: "Krem Pasir", hex: "#e0c9a6", gambar: "a8-krem-pasir" },
+    { nama: "Terakota", hex: "#8b4c2d", gambar: "a8-terakota" },
+    { nama: "Arang", hex: "#2a2d32", gambar: "a8-arang" }
+  ],
+  // Kalung Daun Perak
+  a9: [
+    { nama: "Perak", hex: "#c4c6c8", gambar: "a9" },
+    { nama: "Emas Champagne", hex: "#c8a96a", gambar: "a9-emas-champagne" }
+  ],
+  // Tas Bahu Rotan Mini
+  p3: [
+    { nama: "Rotan Natural", hex: "#a8744a", gambar: "p3" },
+    { nama: "Rotan Gelap", hex: "#5e3a28", gambar: "p3-rotan-gelap" }
+  ],
+  // Sandal Kulit Everyday
+  p4: [
+    { nama: "Cokelat Tua", hex: "#4a2e22", gambar: "p4" },
+    { nama: "Tan", hex: "#b07a4a", gambar: "p4-tan" },
+    { nama: "Arang", hex: "#2a2d32", gambar: "p4-arang" }
+  ]
 };
 
 const IKON_HATI = "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg>";
@@ -355,7 +548,7 @@ const ARTIKEL = [
     "isi": [
       {
         "judul": "Warna tanah, bahan alami",
-        "teks": "Palet krem, sage, dan cokelat mudah dipadukan tanpa banyak berpikir."
+        "teks": "Palet krem, zaitun, dan cokelat mudah dipadukan tanpa banyak berpikir."
       },
       {
         "judul": "Potongan longgar yang tetap rapi",
@@ -515,148 +708,148 @@ const ARTIKEL = [
 // --- Ulasan per produk. bintang 1-5; sesuaiUkuran true/false/null; foto = nama file di img/ (kosong bila tanpa foto) ---
 const ULASAN = {
   "w1": [
-    {"nama":"Nadia P.","tanggal":"28 Okt 2026","varian":"Natural Oat · 163 cm / 54 kg","sesuaiUkuran":true,"teks":"Linen-nya adem, nggak kaku. Ukuran M jatuhnya pas relaxed di badan aku. Warna oat-nya gampang banget dipadukan dengan celana apa pun.","foto":"r1","bintang":5},
-    {"nama":"Alya R.","tanggal":"22 Okt 2026","varian":"S · Natural Oat · 158 cm / 48 kg","sesuaiUkuran":false,"teks":"Biasanya pakai S, ini sedikit lebih loose tapi justru suka. Jahitannya rapi, tekstur linen terasa. Dipakai seharian tetap nyaman meski cuaca panas.","foto":"r2","bintang":4},
-    {"nama":"Dinda K.","tanggal":"18 Okt 2026","varian":"L · Natural Oat · 168 cm / 62 kg","sesuaiUkuran":true,"teks":"Suka detail kancing dan bahannya. Sedikit berkerut setelah dipakai, tapi itu yang bikin linen kelihatan natural. L pas di bahu, tetap leluasa bergerak.","foto":"r3","bintang":5}
+    {"nama":"Nadia P.","tanggal":"28 Okt 2026","varian":"Krem Linen · 163 cm / 54 kg","sesuaiUkuran":true,"teks":"Linen-nya adem, nggak kaku. Ukuran M jatuhnya pas relaxed di badan aku. Warna oat-nya gampang banget dipadukan dengan celana apa pun.","foto":"r1","bintang":5},
+    {"nama":"Alya R.","tanggal":"22 Okt 2026","varian":"S · Krem Linen · 158 cm / 48 kg","sesuaiUkuran":false,"teks":"Biasanya pakai S, ini sedikit lebih loose tapi justru suka. Jahitannya rapi, tekstur linen terasa. Dipakai seharian tetap nyaman meski cuaca panas.","foto":"r2","bintang":4},
+    {"nama":"Dinda K.","tanggal":"18 Okt 2026","varian":"L · Krem Linen · 168 cm / 62 kg","sesuaiUkuran":true,"teks":"Suka detail kancing dan bahannya. Sedikit berkerut setelah dipakai, tapi itu yang bikin linen kelihatan natural. L pas di bahu, tetap leluasa bergerak.","foto":"r3","bintang":5}
   ],
   "w2": [
-    {"nama":"Fajar R.","bintang":4,"tanggal":"12 Okt 2026","varian":"Sage · S · 162 cm / 50 kg","sesuaiUkuran":false,"teks":"Satin-nya jatuh dengan lembut dan terlihat mewah. Bagian bahu terasa agak sempit, jadi saranku naik satu ukuran.","foto":"rv-w2-1"},
-    {"nama":"Aulia N.","bintang":4,"tanggal":"27 Okt 2026","varian":"Gading · L · 165 cm / 56 kg","sesuaiUkuran":true,"teks":"Ukurannya sesuai tabel, tinggal disesuaikan dengan selera longgar atau pas badan. Cocok untuk ke kampus maupun nongkrong.","foto":""},
-    {"nama":"Intan C.","bintang":5,"tanggal":"11 Nov 2026","varian":"Arang · S · 163 cm / 46 kg","sesuaiUkuran":true,"teks":"Satin-nya jatuh dengan lembut dan terlihat mewah. Pasti beli lagi kalau ada warna lain.","foto":""}
+    {"nama":"Fajar R.","bintang":4,"tanggal":"12 Okt 2026","varian":"Krem Pasir · S · 162 cm / 50 kg","sesuaiUkuran":false,"teks":"Satin-nya jatuh dengan lembut dan terlihat mewah. Bagian bahu terasa agak sempit, jadi saranku naik satu ukuran.","foto":"rv-w2-1"},
+    {"nama":"Aulia N.","bintang":4,"tanggal":"27 Okt 2026","varian":"Terakota · L · 165 cm / 56 kg","sesuaiUkuran":true,"teks":"Ukurannya sesuai tabel, tinggal disesuaikan dengan selera longgar atau pas badan. Cocok untuk ke kampus maupun nongkrong.","foto":""},
+    {"nama":"Intan C.","bintang":5,"tanggal":"11 Nov 2026","varian":"Zaitun Gelap · S · 163 cm / 46 kg","sesuaiUkuran":true,"teks":"Satin-nya jatuh dengan lembut dan terlihat mewah. Pasti beli lagi kalau ada warna lain.","foto":""}
   ],
   "w3": [
-    {"nama":"Citra L.","bintang":4,"tanggal":"21 Okt 2026","varian":"Natural Oat · S · 160 cm / 46 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Potongannya jatuh rapi dan nyaman dipakai duduk lama.","foto":""},
-    {"nama":"Arga S.","bintang":5,"tanggal":"5 Nov 2026","varian":"Sage · L · 155 cm / 54 kg","sesuaiUkuran":true,"teks":"Ukuran sesuai tabel, nyaman di pinggang dan pinggul. Gampang dipadukan dengan atasan apa pun.","foto":"rv-w3-2"},
-    {"nama":"Nadia P.","bintang":4,"tanggal":"3 Okt 2026","varian":"Natural Oat · M · 158 cm / 48 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Dipakai ke kampus dan nongkrong, nyaman.","foto":"rv-w3-3"}
+    {"nama":"Citra L.","bintang":4,"tanggal":"21 Okt 2026","varian":"Khaki Pasir · S · 160 cm / 46 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Potongannya jatuh rapi dan nyaman dipakai duduk lama.","foto":""},
+    {"nama":"Arga S.","bintang":5,"tanggal":"5 Nov 2026","varian":"Zaitun · L · 155 cm / 54 kg","sesuaiUkuran":true,"teks":"Ukuran sesuai tabel, nyaman di pinggang dan pinggul. Gampang dipadukan dengan atasan apa pun.","foto":"rv-w3-2"},
+    {"nama":"Nadia P.","bintang":4,"tanggal":"3 Okt 2026","varian":"Khaki Pasir · M · 158 cm / 48 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Dipakai ke kampus dan nongkrong, nyaman.","foto":"rv-w3-3"}
   ],
   "w4": [
-    {"nama":"Kevin H.","bintang":5,"tanggal":"30 Okt 2026","varian":"Natural Oat · M · 165 cm / 48 kg","sesuaiUkuran":true,"teks":"Katun poplin-nya halus dan tidak menerawang. Pas di bahu dan tidak terasa sempit saat bergerak.","foto":"rv-w4-1"},
-    {"nama":"Syifa R.","bintang":3,"tanggal":"14 Nov 2026","varian":"Sage · M · 163 cm / 52 kg","sesuaiUkuran":false,"teks":"Bagian bahu terasa agak sempit, jadi saranku naik satu ukuran. Sudah dipakai beberapa kali dan masih awet.","foto":"rv-w4-2"},
-    {"nama":"Fajar R.","bintang":5,"tanggal":"12 Okt 2026","varian":"Gading · M · 162 cm / 50 kg","sesuaiUkuran":true,"teks":"Katun poplin-nya halus dan tidak menerawang. Pengirimannya cepat dan produknya sesuai deskripsi.","foto":""}
+    {"nama":"Kevin H.","bintang":5,"tanggal":"30 Okt 2026","varian":"Abu Slate · M · 165 cm / 48 kg","sesuaiUkuran":true,"teks":"Katun poplin-nya halus dan tidak menerawang. Pas di bahu dan tidak terasa sempit saat bergerak.","foto":"rv-w4-1"},
+    {"nama":"Syifa R.","bintang":3,"tanggal":"14 Nov 2026","varian":"Krem Garis · M · 163 cm / 52 kg","sesuaiUkuran":false,"teks":"Bagian bahu terasa agak sempit, jadi saranku naik satu ukuran. Sudah dipakai beberapa kali dan masih awet.","foto":"rv-w4-2"},
+    {"nama":"Fajar R.","bintang":5,"tanggal":"12 Okt 2026","varian":"Zaitun · M · 162 cm / 50 kg","sesuaiUkuran":true,"teks":"Katun poplin-nya halus dan tidak menerawang. Pengirimannya cepat dan produknya sesuai deskripsi.","foto":""}
   ],
   "w5": [
-    {"nama":"Farhan M.","bintang":4,"tanggal":"8 Nov 2026","varian":"Natural Oat · M · 155 cm / 50 kg","sesuaiUkuran":true,"teks":"Wol campurnya hangat tetapi tidak membuat gerah. Ukuran sesuai harapan dan jatuhnya rapi di badan.","foto":""},
-    {"nama":"Dimas W.","bintang":5,"tanggal":"6 Okt 2026","varian":"Sage · L · 158 cm / 56 kg","sesuaiUkuran":true,"teks":"Ukurannya pas, sesuai dengan tabel ukuran di halaman produk. Cocok untuk ke kampus maupun nongkrong.","foto":""},
-    {"nama":"Citra L.","bintang":4,"tanggal":"21 Okt 2026","varian":"Gading · S · 160 cm / 46 kg","sesuaiUkuran":true,"teks":"Wol campurnya hangat tetapi tidak membuat gerah. Pasti beli lagi kalau ada warna lain.","foto":"rv-w5-3"}
+    {"nama":"Farhan M.","bintang":4,"tanggal":"8 Nov 2026","varian":"Taupe · M · 155 cm / 50 kg","sesuaiUkuran":true,"teks":"Wol campurnya hangat tetapi tidak membuat gerah. Ukuran sesuai harapan dan jatuhnya rapi di badan.","foto":""},
+    {"nama":"Dimas W.","bintang":5,"tanggal":"6 Okt 2026","varian":"Cokelat Kopi · L · 158 cm / 56 kg","sesuaiUkuran":true,"teks":"Ukurannya pas, sesuai dengan tabel ukuran di halaman produk. Cocok untuk ke kampus maupun nongkrong.","foto":""},
+    {"nama":"Citra L.","bintang":4,"tanggal":"21 Okt 2026","varian":"Zaitun Gelap · S · 160 cm / 46 kg","sesuaiUkuran":true,"teks":"Wol campurnya hangat tetapi tidak membuat gerah. Pasti beli lagi kalau ada warna lain.","foto":"rv-w5-3"}
   ],
   "w6": [
-    {"nama":"Rizky A.","bintang":5,"tanggal":"17 Nov 2026","varian":"Sage · S · 163 cm / 46 kg","sesuaiUkuran":true,"teks":"Satin-nya jatuh dengan lembut dan terlihat mewah. Panjangnya pas untuk tinggi badanku.","foto":"rv-w6-1"},
-    {"nama":"Maya K.","bintang":4,"tanggal":"15 Okt 2026","varian":"Natural Oat · L · 162 cm / 54 kg","sesuaiUkuran":true,"teks":"Potongannya jatuh rapi dan nyaman dipakai duduk lama. Dipakai ke kampus dan nongkrong, nyaman.","foto":"rv-w6-2"},
-    {"nama":"Kevin H.","bintang":4,"tanggal":"30 Okt 2026","varian":"Sage · S · 165 cm / 48 kg","sesuaiUkuran":false,"teks":"Satin-nya jatuh dengan lembut dan terlihat mewah. Agak sempit di pinggul, saranku naik satu ukuran. Tidak mudah kusut setelah dicuci.","foto":"rv-w6-3"}
+    {"nama":"Rizky A.","bintang":5,"tanggal":"17 Nov 2026","varian":"Cokelat Mocha · S · 163 cm / 46 kg","sesuaiUkuran":true,"teks":"Satin-nya jatuh dengan lembut dan terlihat mewah. Panjangnya pas untuk tinggi badanku.","foto":"rv-w6-1"},
+    {"nama":"Maya K.","bintang":4,"tanggal":"15 Okt 2026","varian":"Champagne · L · 162 cm / 54 kg","sesuaiUkuran":true,"teks":"Potongannya jatuh rapi dan nyaman dipakai duduk lama. Dipakai ke kampus dan nongkrong, nyaman.","foto":"rv-w6-2"},
+    {"nama":"Kevin H.","bintang":4,"tanggal":"30 Okt 2026","varian":"Cokelat Mocha · S · 165 cm / 48 kg","sesuaiUkuran":false,"teks":"Satin-nya jatuh dengan lembut dan terlihat mewah. Agak sempit di pinggul, saranku naik satu ukuran. Tidak mudah kusut setelah dicuci.","foto":"rv-w6-3"}
   ],
   "w7": [
-    {"nama":"Anindya S.","bintang":5,"tanggal":"9 Okt 2026","varian":"Natural Oat","sesuaiUkuran":null,"teks":"Voal-nya halus dan ringan, gampang dibentuk. Tidak menerawang dan nyaman dipakai seharian.","foto":"rv-w7-1"},
-    {"nama":"Yoga P.","bintang":5,"tanggal":"24 Okt 2026","varian":"Sage","sesuaiUkuran":null,"teks":"Warnanya persis seperti di foto. Jahitan tepinya rapi dan tidak mudah melar.","foto":""},
-    {"nama":"Farhan M.","bintang":4,"tanggal":"8 Nov 2026","varian":"Gading","sesuaiUkuran":null,"teks":"Bahannya adem, hanya perlu disetrika dengan suhu rendah supaya rapi.","foto":""}
+    {"nama":"Anindya S.","bintang":5,"tanggal":"9 Okt 2026","varian":"Nude Pasir","sesuaiUkuran":null,"teks":"Voal-nya halus dan ringan, gampang dibentuk. Tidak menerawang dan nyaman dipakai seharian.","foto":"rv-w7-1"},
+    {"nama":"Yoga P.","bintang":5,"tanggal":"24 Okt 2026","varian":"Terakota","sesuaiUkuran":null,"teks":"Warnanya persis seperti di foto. Jahitan tepinya rapi dan tidak mudah melar.","foto":""},
+    {"nama":"Farhan M.","bintang":4,"tanggal":"8 Nov 2026","varian":"Zaitun","sesuaiUkuran":null,"teks":"Bahannya adem, hanya perlu disetrika dengan suhu rendah supaya rapi.","foto":""}
   ],
   "w8": [
-    {"nama":"Hanif Z.","bintang":5,"tanggal":"18 Okt 2026","varian":"Arang · M · 162 cm / 50 kg","sesuaiUkuran":true,"teks":"Linen-nya adem dan tidak terasa kaku di badan. Ukurannya sesuai tabel dan tampilan jadi rapi dari atas sampai bawah.","foto":""},
-    {"nama":"Dwi A.","bintang":5,"tanggal":"2 Nov 2026","varian":"Natural Oat · L · 165 cm / 56 kg","sesuaiUkuran":true,"teks":"Atasan dan bawahannya sama-sama pas, tidak perlu dipermak. Praktis karena tinggal memakai satu set.","foto":"rv-w8-2"},
-    {"nama":"Rizky A.","bintang":4,"tanggal":"17 Nov 2026","varian":"Sage · S · 163 cm / 46 kg","sesuaiUkuran":true,"teks":"Linen-nya adem dan tidak terasa kaku di badan. Bisa dipisah dan dipadukan dengan item lain.","foto":"rv-w8-3"}
+    {"nama":"Hanif Z.","bintang":5,"tanggal":"18 Okt 2026","varian":"Zaitun Gelap · M · 162 cm / 50 kg","sesuaiUkuran":true,"teks":"Linen-nya adem dan tidak terasa kaku di badan. Ukurannya sesuai tabel dan tampilan jadi rapi dari atas sampai bawah.","foto":""},
+    {"nama":"Dwi A.","bintang":5,"tanggal":"2 Nov 2026","varian":"Sage · L · 165 cm / 56 kg","sesuaiUkuran":true,"teks":"Atasan dan bawahannya sama-sama pas, tidak perlu dipermak. Praktis karena tinggal memakai satu set.","foto":"rv-w8-2"},
+    {"nama":"Rizky A.","bintang":4,"tanggal":"17 Nov 2026","varian":"Krem · S · 163 cm / 46 kg","sesuaiUkuran":true,"teks":"Linen-nya adem dan tidak terasa kaku di badan. Bisa dipisah dan dipadukan dengan item lain.","foto":"rv-w8-3"}
   ],
   "p1": [
-    {"nama":"Nabila F.","bintang":3,"tanggal":"27 Okt 2026","varian":"Gading · XS · 160 cm / 46 kg","sesuaiUkuran":false,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Bagian pinggang agak kecil, sebaiknya naik satu ukuran.","foto":"rv-p1-1"},
-    {"nama":"Galih W.","bintang":4,"tanggal":"11 Nov 2026","varian":"Natural Oat · L · 155 cm / 54 kg","sesuaiUkuran":true,"teks":"Panjangnya pas untuk tinggi badanku. Tidak mudah kusut setelah dicuci.","foto":"rv-p1-2"},
-    {"nama":"Anindya S.","bintang":5,"tanggal":"9 Okt 2026","varian":"Sage · M · 158 cm / 48 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Pasti beli lagi kalau ada warna lain.","foto":""}
+    {"nama":"Nabila F.","bintang":3,"tanggal":"27 Okt 2026","varian":"Cokelat Mocha · XS · 160 cm / 46 kg","sesuaiUkuran":false,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Bagian pinggang agak kecil, sebaiknya naik satu ukuran.","foto":"rv-p1-1"},
+    {"nama":"Galih W.","bintang":4,"tanggal":"11 Nov 2026","varian":"Khaki · L · 155 cm / 54 kg","sesuaiUkuran":true,"teks":"Panjangnya pas untuk tinggi badanku. Tidak mudah kusut setelah dicuci.","foto":"rv-p1-2"},
+    {"nama":"Anindya S.","bintang":5,"tanggal":"9 Okt 2026","varian":"Zaitun · M · 158 cm / 48 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Pasti beli lagi kalau ada warna lain.","foto":""}
   ],
   "p2": [
-    {"nama":"Lutfi A.","bintang":4,"tanggal":"5 Nov 2026","varian":"Sage · M · 165 cm / 48 kg","sesuaiUkuran":true,"teks":"Linen-nya adem dan tidak terasa kaku di badan. Panjangnya pas untuk tinggi badanku.","foto":""},
-    {"nama":"Putri A.","bintang":5,"tanggal":"3 Okt 2026","varian":"Gading · L · 163 cm / 52 kg","sesuaiUkuran":true,"teks":"Potongannya jatuh rapi dan nyaman dipakai duduk lama. Sesuai deskripsi dan harganya terjangkau.","foto":""},
-    {"nama":"Hanif Z.","bintang":4,"tanggal":"18 Okt 2026","varian":"Arang · M · 162 cm / 50 kg","sesuaiUkuran":true,"teks":"Linen-nya adem dan tidak terasa kaku di badan. Gampang dipadukan dengan atasan apa pun.","foto":"rv-p2-3"}
+    {"nama":"Lutfi A.","bintang":4,"tanggal":"5 Nov 2026","varian":"Terakota · M · 165 cm / 48 kg","sesuaiUkuran":true,"teks":"Linen-nya adem dan tidak terasa kaku di badan. Panjangnya pas untuk tinggi badanku.","foto":""},
+    {"nama":"Putri A.","bintang":5,"tanggal":"3 Okt 2026","varian":"Zaitun · L · 163 cm / 52 kg","sesuaiUkuran":true,"teks":"Potongannya jatuh rapi dan nyaman dipakai duduk lama. Sesuai deskripsi dan harganya terjangkau.","foto":""},
+    {"nama":"Hanif Z.","bintang":4,"tanggal":"18 Okt 2026","varian":"Abu Slate · M · 162 cm / 50 kg","sesuaiUkuran":true,"teks":"Linen-nya adem dan tidak terasa kaku di badan. Gampang dipadukan dengan atasan apa pun.","foto":"rv-p2-3"}
   ],
   "m1": [
-    {"nama":"Salsa M.","bintang":5,"tanggal":"14 Nov 2026","varian":"Sage · L · 178 cm / 70 kg","sesuaiUkuran":true,"teks":"Katun combed-nya halus dan adem di kulit. Ukurannya pas, sesuai dengan tabel ukuran di halaman produk.","foto":"rv-m1-1"},
-    {"nama":"Raka D.","bintang":4,"tanggal":"12 Okt 2026","varian":"Gading · S · 168 cm / 62 kg","sesuaiUkuran":false,"teks":"Potongannya lebih ramping dari tabel ukuran, perlu naik satu ukuran. Cocok untuk ke kampus maupun nongkrong.","foto":"rv-m1-2"},
-    {"nama":"Nabila F.","bintang":5,"tanggal":"27 Okt 2026","varian":"Natural Oat · XL · 175 cm / 75 kg","sesuaiUkuran":true,"teks":"Katun combed-nya halus dan adem di kulit. Pasti beli lagi kalau ada warna lain.","foto":"rv-m1-3"}
+    {"nama":"Salsa M.","bintang":5,"tanggal":"14 Nov 2026","varian":"Krem · L · 178 cm / 70 kg","sesuaiUkuran":true,"teks":"Katun combed-nya halus dan adem di kulit. Ukurannya pas, sesuai dengan tabel ukuran di halaman produk.","foto":"rv-m1-1"},
+    {"nama":"Raka D.","bintang":4,"tanggal":"12 Okt 2026","varian":"Terakota · S · 168 cm / 62 kg","sesuaiUkuran":false,"teks":"Potongannya lebih ramping dari tabel ukuran, perlu naik satu ukuran. Cocok untuk ke kampus maupun nongkrong.","foto":"rv-m1-2"},
+    {"nama":"Nabila F.","bintang":5,"tanggal":"27 Okt 2026","varian":"Zaitun · XL · 175 cm / 75 kg","sesuaiUkuran":true,"teks":"Katun combed-nya halus dan adem di kulit. Pasti beli lagi kalau ada warna lain.","foto":"rv-m1-3"}
   ],
   "m2": [
     {"nama":"Bagas T.","bintang":4,"tanggal":"6 Okt 2026","varian":"Arang · XL · 166 cm / 75 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Ukurannya sesuai tabel dan tampilan jadi rapi dari atas sampai bawah.","foto":"rv-m2-1"},
-    {"nama":"Tiara B.","bintang":5,"tanggal":"21 Okt 2026","varian":"Natural Oat · M · 172 cm / 60 kg","sesuaiUkuran":true,"teks":"Atasan dan bawahannya sama-sama pas, tidak perlu dipermak. Sesuai deskripsi dan terlihat rapi di foto maupun aslinya.","foto":""},
-    {"nama":"Lutfi A.","bintang":4,"tanggal":"5 Nov 2026","varian":"Sage · S · 170 cm / 58 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Praktis karena tinggal memakai satu set.","foto":""}
+    {"nama":"Tiara B.","bintang":5,"tanggal":"21 Okt 2026","varian":"Cokelat Tua · M · 172 cm / 60 kg","sesuaiUkuran":true,"teks":"Atasan dan bawahannya sama-sama pas, tidak perlu dipermak. Sesuai deskripsi dan terlihat rapi di foto maupun aslinya.","foto":""},
+    {"nama":"Lutfi A.","bintang":4,"tanggal":"5 Nov 2026","varian":"Zaitun Gelap · S · 170 cm / 58 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Praktis karena tinggal memakai satu set.","foto":""}
   ],
   "m3": [
-    {"nama":"Aulia N.","bintang":5,"tanggal":"15 Okt 2026","varian":"Natural Oat · S · 168 cm / 58 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Pinggangnya pas dan tidak perlu dipermak.","foto":""},
-    {"nama":"Intan C.","bintang":4,"tanggal":"30 Okt 2026","varian":"Sage · M · 175 cm / 64 kg","sesuaiUkuran":true,"teks":"Panjangnya pas untuk tinggi badanku. Gampang dipadukan dengan atasan apa pun.","foto":"rv-m3-2"},
-    {"nama":"Salsa M.","bintang":3,"tanggal":"14 Nov 2026","varian":"Natural Oat · M · 178 cm / 70 kg","sesuaiUkuran":false,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Bagian pinggang agak kecil, sebaiknya naik satu ukuran. Dipakai ke kampus dan nongkrong, nyaman.","foto":"rv-m3-3"}
+    {"nama":"Aulia N.","bintang":5,"tanggal":"15 Okt 2026","varian":"Krem · S · 168 cm / 58 kg","sesuaiUkuran":true,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Pinggangnya pas dan tidak perlu dipermak.","foto":""},
+    {"nama":"Intan C.","bintang":4,"tanggal":"30 Okt 2026","varian":"Khaki Pasir · M · 175 cm / 64 kg","sesuaiUkuran":true,"teks":"Panjangnya pas untuk tinggi badanku. Gampang dipadukan dengan atasan apa pun.","foto":"rv-m3-2"},
+    {"nama":"Salsa M.","bintang":3,"tanggal":"14 Nov 2026","varian":"Krem · M · 178 cm / 70 kg","sesuaiUkuran":false,"teks":"Katun twill-nya tebal tetapi tetap nyaman dipakai seharian. Bagian pinggang agak kecil, sebaiknya naik satu ukuran. Dipakai ke kampus dan nongkrong, nyaman.","foto":"rv-m3-3"}
   ],
   "m4": [
-    {"nama":"Arga S.","bintang":4,"tanggal":"24 Okt 2026","varian":"Sage · L · 172 cm / 70 kg","sesuaiUkuran":true,"teks":"Katun stretch-nya lentur dan nyaman dipakai bergerak. Panjangnya pas untuk tinggi badanku.","foto":"rv-m4-1"},
-    {"nama":"Nadia P.","bintang":5,"tanggal":"8 Nov 2026","varian":"Gading · M · 170 cm / 62 kg","sesuaiUkuran":true,"teks":"Potongannya jatuh rapi dan nyaman dipakai duduk lama. Tidak mudah kusut setelah dicuci.","foto":"rv-m4-2"},
-    {"nama":"Bagas T.","bintang":5,"tanggal":"6 Okt 2026","varian":"Natural Oat · XL · 166 cm / 75 kg","sesuaiUkuran":true,"teks":"Katun stretch-nya lentur dan nyaman dipakai bergerak. Pasti beli lagi kalau ada warna lain.","foto":""}
+    {"nama":"Arga S.","bintang":4,"tanggal":"24 Okt 2026","varian":"Zaitun Gelap · L · 172 cm / 70 kg","sesuaiUkuran":true,"teks":"Katun stretch-nya lentur dan nyaman dipakai bergerak. Panjangnya pas untuk tinggi badanku.","foto":"rv-m4-1"},
+    {"nama":"Nadia P.","bintang":5,"tanggal":"8 Nov 2026","varian":"Cokelat Tua · M · 170 cm / 62 kg","sesuaiUkuran":true,"teks":"Potongannya jatuh rapi dan nyaman dipakai duduk lama. Tidak mudah kusut setelah dicuci.","foto":"rv-m4-2"},
+    {"nama":"Bagas T.","bintang":5,"tanggal":"6 Okt 2026","varian":"Arang · XL · 166 cm / 75 kg","sesuaiUkuran":true,"teks":"Katun stretch-nya lentur dan nyaman dipakai bergerak. Pasti beli lagi kalau ada warna lain.","foto":""}
   ],
   "m5": [
-    {"nama":"Syifa R.","bintang":5,"tanggal":"2 Nov 2026","varian":"Gading · XL · 175 cm / 75 kg","sesuaiUkuran":true,"teks":"Rayon-nya adem dan jatuhnya enak. Ukuran sesuai harapan dan jatuhnya rapi di badan.","foto":""},
-    {"nama":"Fajar R.","bintang":5,"tanggal":"17 Nov 2026","varian":"Arang · M · 178 cm / 60 kg","sesuaiUkuran":true,"teks":"Ukurannya pas, sesuai dengan tabel ukuran di halaman produk. Sepadan dengan harganya.","foto":""},
-    {"nama":"Aulia N.","bintang":4,"tanggal":"15 Okt 2026","varian":"Natural Oat · S · 168 cm / 58 kg","sesuaiUkuran":true,"teks":"Rayon-nya adem dan jatuhnya enak. Gampang dipadukan dengan celana atau rok apa pun.","foto":"rv-m5-3"}
+    {"nama":"Syifa R.","bintang":5,"tanggal":"2 Nov 2026","varian":"Zaitun · XL · 175 cm / 75 kg","sesuaiUkuran":true,"teks":"Rayon-nya adem dan jatuhnya enak. Ukuran sesuai harapan dan jatuhnya rapi di badan.","foto":""},
+    {"nama":"Fajar R.","bintang":5,"tanggal":"17 Nov 2026","varian":"Krem · M · 178 cm / 60 kg","sesuaiUkuran":true,"teks":"Ukurannya pas, sesuai dengan tabel ukuran di halaman produk. Sepadan dengan harganya.","foto":""},
+    {"nama":"Aulia N.","bintang":4,"tanggal":"15 Okt 2026","varian":"Cokelat Tua · S · 168 cm / 58 kg","sesuaiUkuran":true,"teks":"Rayon-nya adem dan jatuhnya enak. Gampang dipadukan dengan celana atau rok apa pun.","foto":"rv-m5-3"}
   ],
   "m6": [
-    {"nama":"Dimas W.","bintang":4,"tanggal":"11 Nov 2026","varian":"Sage · XS · 170 cm / 58 kg","sesuaiUkuran":false,"teks":"Tekstur kainnya menarik dan terlihat mahal. Ukurannya agak kecil dari perkiraanku, sebaiknya naik satu ukuran.","foto":"rv-m6-1"},
-    {"nama":"Citra L.","bintang":4,"tanggal":"9 Okt 2026","varian":"Natural Oat · M · 166 cm / 64 kg","sesuaiUkuran":true,"teks":"Aku pilih ukuran biasa dan ternyata pas, lengannya tidak kependekan. Sudah dipakai beberapa kali dan masih awet.","foto":"rv-m6-2"},
-    {"nama":"Arga S.","bintang":5,"tanggal":"24 Okt 2026","varian":"Sage · L · 172 cm / 70 kg","sesuaiUkuran":true,"teks":"Tekstur kainnya menarik dan terlihat mahal. Pengirimannya cepat dan produknya sesuai deskripsi.","foto":"rv-m6-3"}
+    {"nama":"Dimas W.","bintang":4,"tanggal":"11 Nov 2026","varian":"Zaitun Gelap · XS · 170 cm / 58 kg","sesuaiUkuran":false,"teks":"Tekstur kainnya menarik dan terlihat mahal. Ukurannya agak kecil dari perkiraanku, sebaiknya naik satu ukuran.","foto":"rv-m6-1"},
+    {"nama":"Citra L.","bintang":4,"tanggal":"9 Okt 2026","varian":"Arang · M · 166 cm / 64 kg","sesuaiUkuran":true,"teks":"Aku pilih ukuran biasa dan ternyata pas, lengannya tidak kependekan. Sudah dipakai beberapa kali dan masih awet.","foto":"rv-m6-2"},
+    {"nama":"Arga S.","bintang":5,"tanggal":"24 Okt 2026","varian":"Zaitun Gelap · L · 172 cm / 70 kg","sesuaiUkuran":true,"teks":"Tekstur kainnya menarik dan terlihat mahal. Pengirimannya cepat dan produknya sesuai deskripsi.","foto":"rv-m6-3"}
   ],
   "m7": [
-    {"nama":"Maya K.","bintang":4,"tanggal":"3 Okt 2026","varian":"Sage · L · 178 cm / 70 kg","sesuaiUkuran":true,"teks":"Fleece katunnya tebal, hangat, dan lembut di bagian dalam. Aku pilih ukuran biasa dan ternyata pas, lengannya tidak kependekan.","foto":"rv-m7-1"},
-    {"nama":"Kevin H.","bintang":5,"tanggal":"18 Okt 2026","varian":"Gading · M · 168 cm / 62 kg","sesuaiUkuran":true,"teks":"Ukurannya sesuai tabel, tinggal disesuaikan dengan selera longgar atau pas badan. Cocok untuk ke kampus maupun nongkrong.","foto":""},
-    {"nama":"Syifa R.","bintang":4,"tanggal":"2 Nov 2026","varian":"Natural Oat · XL · 175 cm / 75 kg","sesuaiUkuran":true,"teks":"Fleece katunnya tebal, hangat, dan lembut di bagian dalam. Pasti beli lagi kalau ada warna lain.","foto":""}
+    {"nama":"Maya K.","bintang":4,"tanggal":"3 Okt 2026","varian":"Zaitun Gelap · L · 178 cm / 70 kg","sesuaiUkuran":true,"teks":"Fleece katunnya tebal, hangat, dan lembut di bagian dalam. Aku pilih ukuran biasa dan ternyata pas, lengannya tidak kependekan.","foto":"rv-m7-1"},
+    {"nama":"Kevin H.","bintang":5,"tanggal":"18 Okt 2026","varian":"Cokelat Tua · M · 168 cm / 62 kg","sesuaiUkuran":true,"teks":"Ukurannya sesuai tabel, tinggal disesuaikan dengan selera longgar atau pas badan. Cocok untuk ke kampus maupun nongkrong.","foto":""},
+    {"nama":"Syifa R.","bintang":4,"tanggal":"2 Nov 2026","varian":"Arang · XL · 175 cm / 75 kg","sesuaiUkuran":true,"teks":"Fleece katunnya tebal, hangat, dan lembut di bagian dalam. Pasti beli lagi kalau ada warna lain.","foto":""}
   ],
   "m8": [
-    {"nama":"Yoga P.","bintang":5,"tanggal":"12 Okt 2026","varian":"Sage · XL · 166 cm / 75 kg","sesuaiUkuran":true,"teks":"Suede sintetisnya terlihat premium dan tidak kaku. Ukurannya sesuai tabel, tinggal disesuaikan dengan selera longgar atau pas badan.","foto":""},
-    {"nama":"Farhan M.","bintang":3,"tanggal":"27 Okt 2026","varian":"Gading · S · 172 cm / 60 kg","sesuaiUkuran":false,"teks":"Ukurannya agak kecil dari perkiraanku, sebaiknya naik satu ukuran. Sepadan dengan harganya.","foto":"rv-m8-2"},
+    {"nama":"Yoga P.","bintang":5,"tanggal":"12 Okt 2026","varian":"Karamel · XL · 166 cm / 75 kg","sesuaiUkuran":true,"teks":"Suede sintetisnya terlihat premium dan tidak kaku. Ukurannya sesuai tabel, tinggal disesuaikan dengan selera longgar atau pas badan.","foto":""},
+    {"nama":"Farhan M.","bintang":3,"tanggal":"27 Okt 2026","varian":"Zaitun · S · 172 cm / 60 kg","sesuaiUkuran":false,"teks":"Ukurannya agak kecil dari perkiraanku, sebaiknya naik satu ukuran. Sepadan dengan harganya.","foto":"rv-m8-2"},
     {"nama":"Dimas W.","bintang":5,"tanggal":"11 Nov 2026","varian":"Arang · S · 170 cm / 58 kg","sesuaiUkuran":true,"teks":"Suede sintetisnya terlihat premium dan tidak kaku. Gampang dipadukan dengan celana atau rok apa pun.","foto":"rv-m8-3"}
   ],
   "a1": [
-    {"nama":"Dwi A.","bintang":5,"tanggal":"21 Okt 2026","varian":"Natural Oat","sesuaiUkuran":null,"teks":"Kanvasnya tebal dan kokoh, muat laptop 14 inci beserta botol minum. Dipakai ke kampus setiap hari masih aman.","foto":"rv-a1-1"},
-    {"nama":"Rizky A.","bintang":4,"tanggal":"5 Nov 2026","varian":"Sage","sesuaiUkuran":null,"teks":"Desainnya simpel dan gampang dipadukan. Tali kulit sintetisnya nyaman, hanya agak berat kalau isinya penuh.","foto":"rv-a1-2"},
-    {"nama":"Maya K.","bintang":5,"tanggal":"3 Okt 2026","varian":"Gading","sesuaiUkuran":null,"teks":"Ukurannya pas untuk membawa buku dan alat tulis. Jahitannya rapi dan harganya masuk akal.","foto":""}
+    {"nama":"Dwi A.","bintang":5,"tanggal":"21 Okt 2026","varian":"Krem & Karamel","sesuaiUkuran":null,"teks":"Kanvasnya tebal dan kokoh, muat laptop 14 inci beserta botol minum. Dipakai ke kampus setiap hari masih aman.","foto":"rv-a1-1"},
+    {"nama":"Rizky A.","bintang":4,"tanggal":"5 Nov 2026","varian":"Zaitun","sesuaiUkuran":null,"teks":"Desainnya simpel dan gampang dipadukan. Tali kulit sintetisnya nyaman, hanya agak berat kalau isinya penuh.","foto":"rv-a1-2"},
+    {"nama":"Maya K.","bintang":5,"tanggal":"3 Okt 2026","varian":"Arang","sesuaiUkuran":null,"teks":"Ukurannya pas untuk membawa buku dan alat tulis. Jahitannya rapi dan harganya masuk akal.","foto":""}
   ],
   "a2": [
     {"nama":"Galih W.","bintang":5,"tanggal":"30 Okt 2026","varian":"Arang · Ukuran 42","sesuaiUkuran":true,"teks":"Kulit aslinya terasa tebal dan wangi khas kulit. Ukuran 42 pas dan nyaman setelah beberapa kali dipakai.","foto":""},
-    {"nama":"Anindya S.","bintang":4,"tanggal":"14 Nov 2026","varian":"Natural Oat · Ukuran 41","sesuaiUkuran":true,"teks":"Tampilannya rapi untuk ke kantor dan acara resmi. Awalnya agak keras, setelah seminggu mulai melunak.","foto":""},
-    {"nama":"Yoga P.","bintang":4,"tanggal":"12 Okt 2026","varian":"Sage · Ukuran 43","sesuaiUkuran":false,"teks":"Ukurannya sedikit kekecilan di bagian depan, saranku naik setengah ukuran. Selain itu kualitasnya bagus.","foto":"rv-a2-3"}
+    {"nama":"Anindya S.","bintang":4,"tanggal":"14 Nov 2026","varian":"Cokelat Tua · Ukuran 41","sesuaiUkuran":true,"teks":"Tampilannya rapi untuk ke kantor dan acara resmi. Awalnya agak keras, setelah seminggu mulai melunak.","foto":""},
+    {"nama":"Yoga P.","bintang":4,"tanggal":"12 Okt 2026","varian":"Cognac · Ukuran 43","sesuaiUkuran":false,"teks":"Ukurannya sedikit kekecilan di bagian depan, saranku naik setengah ukuran. Selain itu kualitasnya bagus.","foto":"rv-a2-3"}
   ],
   "a3": [
-    {"nama":"Putri A.","bintang":5,"tanggal":"8 Nov 2026","varian":"Natural Oat","sesuaiUkuran":null,"teks":"Tampilannya klasik dan elegan, stainless-nya terasa berat dan kokoh. Cocok untuk acara formal.","foto":"rv-a3-1"},
-    {"nama":"Hanif Z.","bintang":4,"tanggal":"6 Okt 2026","varian":"Sage","sesuaiUkuran":null,"teks":"Tali dan casenya rapi. Ukuran casenya pas di pergelangan tangan yang kecil juga.","foto":"rv-a3-2"},
-    {"nama":"Dwi A.","bintang":5,"tanggal":"21 Okt 2026","varian":"Natural Oat","sesuaiUkuran":null,"teks":"Sepadan dengan harganya. Gampang dipadukan dengan kemeja maupun kaos.","foto":"rv-a3-3"}
+    {"nama":"Putri A.","bintang":5,"tanggal":"8 Nov 2026","varian":"Steel Arang","sesuaiUkuran":null,"teks":"Tampilannya klasik dan elegan, stainless-nya terasa berat dan kokoh. Cocok untuk acara formal.","foto":"rv-a3-1"},
+    {"nama":"Hanif Z.","bintang":4,"tanggal":"6 Okt 2026","varian":"Perunggu","sesuaiUkuran":null,"teks":"Tali dan casenya rapi. Ukuran casenya pas di pergelangan tangan yang kecil juga.","foto":"rv-a3-2"},
+    {"nama":"Dwi A.","bintang":5,"tanggal":"21 Okt 2026","varian":"Steel Arang","sesuaiUkuran":null,"teks":"Sepadan dengan harganya. Gampang dipadukan dengan kemeja maupun kaos.","foto":"rv-a3-3"}
   ],
   "a4": [
-    {"nama":"Raka D.","bintang":5,"tanggal":"17 Nov 2026","varian":"Natural Oat","sesuaiUkuran":null,"teks":"Satinnya mengilap halus dan rantainya kokoh. Cukup untuk HP, dompet, dan lipstik, pas untuk acara malam.","foto":"rv-a4-1"},
-    {"nama":"Nabila F.","bintang":4,"tanggal":"15 Okt 2026","varian":"Sage","sesuaiUkuran":null,"teks":"Cantik dan elegan, tetapi ukurannya kecil sehingga harus pintar memilih barang bawaan.","foto":""},
-    {"nama":"Galih W.","bintang":5,"tanggal":"30 Okt 2026","varian":"Gading","sesuaiUkuran":null,"teks":"Dipadukan dengan rok satin hasilnya terlihat mewah. Kualitas rantainya bagus untuk harganya.","foto":""}
+    {"nama":"Raka D.","bintang":5,"tanggal":"17 Nov 2026","varian":"Krem","sesuaiUkuran":null,"teks":"Satinnya mengilap halus dan rantainya kokoh. Cukup untuk HP, dompet, dan lipstik, pas untuk acara malam.","foto":"rv-a4-1"},
+    {"nama":"Nabila F.","bintang":4,"tanggal":"15 Okt 2026","varian":"Terakota","sesuaiUkuran":null,"teks":"Cantik dan elegan, tetapi ukurannya kecil sehingga harus pintar memilih barang bawaan.","foto":""},
+    {"nama":"Galih W.","bintang":5,"tanggal":"30 Okt 2026","varian":"Zaitun","sesuaiUkuran":null,"teks":"Dipadukan dengan rok satin hasilnya terlihat mewah. Kualitas rantainya bagus untuk harganya.","foto":""}
   ],
   "a5": [
-    {"nama":"Tiara B.","bintang":5,"tanggal":"9 Okt 2026","varian":"Gading · Ukuran 41","sesuaiUkuran":true,"teks":"Kanvasnya kuat dan solnya empuk. Cocok untuk berjalan seharian di kampus.","foto":""},
-    {"nama":"Lutfi A.","bintang":5,"tanggal":"24 Okt 2026","varian":"Arang · Ukuran 40","sesuaiUkuran":true,"teks":"Warnanya netral sehingga cocok dengan celana apa saja. Ukuran sesuai tabel.","foto":"rv-a5-2"},
-    {"nama":"Putri A.","bintang":4,"tanggal":"8 Nov 2026","varian":"Natural Oat · Ukuran 42","sesuaiUkuran":false,"teks":"Agak sempit di bagian jari, naik satu ukuran terasa lebih nyaman. Tampilannya tetap bagus.","foto":"rv-a5-3"}
+    {"nama":"Tiara B.","bintang":5,"tanggal":"9 Okt 2026","varian":"Hitam-Zaitun · Ukuran 41","sesuaiUkuran":true,"teks":"Kanvasnya kuat dan solnya empuk. Cocok untuk berjalan seharian di kampus.","foto":""},
+    {"nama":"Lutfi A.","bintang":5,"tanggal":"24 Okt 2026","varian":"Hitam-Abu Slate · Ukuran 40","sesuaiUkuran":true,"teks":"Warnanya netral sehingga cocok dengan celana apa saja. Ukuran sesuai tabel.","foto":"rv-a5-2"},
+    {"nama":"Putri A.","bintang":4,"tanggal":"8 Nov 2026","varian":"Hitam-Putih · Ukuran 42","sesuaiUkuran":false,"teks":"Agak sempit di bagian jari, naik satu ukuran terasa lebih nyaman. Tampilannya tetap bagus.","foto":"rv-a5-3"}
   ],
   "a6": [
-    {"nama":"Intan C.","bintang":5,"tanggal":"18 Okt 2026","varian":"Sage","sesuaiUkuran":null,"teks":"Bentuk bunganya mungil dan manis. Ringan dipakai seharian dan tidak membuat kulit gatal.","foto":"rv-a6-1"},
-    {"nama":"Salsa M.","bintang":4,"tanggal":"2 Nov 2026","varian":"Natural Oat","sesuaiUkuran":null,"teks":"Warna rose gold-nya cantik, cocok dipadukan dengan kemeja putih.","foto":"rv-a6-2"},
-    {"nama":"Raka D.","bintang":5,"tanggal":"17 Nov 2026","varian":"Sage","sesuaiUkuran":null,"teks":"Pas untuk hadiah. Kemasannya rapi dan kalungnya tidak mudah kusut.","foto":""}
+    {"nama":"Intan C.","bintang":5,"tanggal":"18 Okt 2026","varian":"Emas","sesuaiUkuran":null,"teks":"Bentuk bunganya mungil dan manis. Ringan dipakai seharian dan tidak membuat kulit gatal.","foto":"rv-a6-1"},
+    {"nama":"Salsa M.","bintang":4,"tanggal":"2 Nov 2026","varian":"Rose Gold","sesuaiUkuran":null,"teks":"Warna rose gold-nya cantik, cocok dipadukan dengan kemeja putih.","foto":"rv-a6-2"},
+    {"nama":"Raka D.","bintang":5,"tanggal":"17 Nov 2026","varian":"Emas","sesuaiUkuran":null,"teks":"Pas untuk hadiah. Kemasannya rapi dan kalungnya tidak mudah kusut.","foto":""}
   ],
   "a7": [
-    {"nama":"Nadia P.","bintang":5,"tanggal":"27 Okt 2026","varian":"Natural Oat","sesuaiUkuran":null,"teks":"Desain kepangnya unik dan ukurannya bisa disesuaikan. Nyaman di jari.","foto":""},
-    {"nama":"Bagas T.","bintang":4,"tanggal":"11 Nov 2026","varian":"Sage","sesuaiUkuran":null,"teks":"Tampilannya mewah untuk harganya. Perlu dilepas saat cuci tangan supaya awet.","foto":""},
-    {"nama":"Tiara B.","bintang":4,"tanggal":"9 Okt 2026","varian":"Gading","sesuaiUkuran":null,"teks":"Cocok dipakai bertumpuk dengan cincin lain. Warnanya tidak berubah setelah dua minggu dipakai.","foto":"rv-a7-3"}
+    {"nama":"Nadia P.","bintang":5,"tanggal":"27 Okt 2026","varian":"Rose Gold","sesuaiUkuran":null,"teks":"Desain kepangnya unik dan ukurannya bisa disesuaikan. Nyaman di jari.","foto":""},
+    {"nama":"Bagas T.","bintang":4,"tanggal":"11 Nov 2026","varian":"Emas","sesuaiUkuran":null,"teks":"Tampilannya mewah untuk harganya. Perlu dilepas saat cuci tangan supaya awet.","foto":""},
+    {"nama":"Tiara B.","bintang":4,"tanggal":"9 Okt 2026","varian":"Perak Doff","sesuaiUkuran":null,"teks":"Cocok dipakai bertumpuk dengan cincin lain. Warnanya tidak berubah setelah dua minggu dipakai.","foto":"rv-a7-3"}
   ],
   "a8": [
-    {"nama":"Fajar R.","bintang":5,"tanggal":"5 Nov 2026","varian":"Sage · Ukuran 38","sesuaiUkuran":true,"teks":"Ringan dan nyaman dipakai seharian. Ukuran 38 pas dan tidak lecet di tumit.","foto":"rv-a8-1"},
-    {"nama":"Aulia N.","bintang":4,"tanggal":"3 Okt 2026","varian":"Gading · Ukuran 37","sesuaiUkuran":true,"teks":"Putihnya bersih dan mudah dipadukan, tetapi perlu dirawat supaya tidak mudah kotor.","foto":"rv-a8-2"},
+    {"nama":"Fajar R.","bintang":5,"tanggal":"5 Nov 2026","varian":"Krem Pasir · Ukuran 38","sesuaiUkuran":true,"teks":"Ringan dan nyaman dipakai seharian. Ukuran 38 pas dan tidak lecet di tumit.","foto":"rv-a8-1"},
+    {"nama":"Aulia N.","bintang":4,"tanggal":"3 Okt 2026","varian":"Terakota · Ukuran 37","sesuaiUkuran":true,"teks":"Putihnya bersih dan mudah dipadukan, tetapi perlu dirawat supaya tidak mudah kotor.","foto":"rv-a8-2"},
     {"nama":"Intan C.","bintang":4,"tanggal":"18 Okt 2026","varian":"Arang · Ukuran 39","sesuaiUkuran":true,"teks":"Cocok untuk ke kampus dan acara santai. Kulit sintetisnya halus dan solnya tidak licin.","foto":"rv-a8-3"}
   ],
   "a9": [
-    {"nama":"Citra L.","bintang":5,"tanggal":"14 Nov 2026","varian":"Natural Oat","sesuaiUkuran":null,"teks":"Perak 925-nya berkilau dan terasa berkualitas. Liontin daunnya halus dan elegan.","foto":"rv-a9-1"},
-    {"nama":"Arga S.","bintang":5,"tanggal":"12 Okt 2026","varian":"Sage","sesuaiUkuran":null,"teks":"Kalung simpel yang gampang dipakai untuk kuliah maupun acara resmi.","foto":""},
-    {"nama":"Nadia P.","bintang":4,"tanggal":"27 Okt 2026","varian":"Natural Oat","sesuaiUkuran":null,"teks":"Rantainya agak tipis sehingga perlu hati-hati saat dipakai. Tampilannya tetap cantik.","foto":""}
+    {"nama":"Citra L.","bintang":5,"tanggal":"14 Nov 2026","varian":"Perak","sesuaiUkuran":null,"teks":"Perak 925-nya berkilau dan terasa berkualitas. Liontin daunnya halus dan elegan.","foto":"rv-a9-1"},
+    {"nama":"Arga S.","bintang":5,"tanggal":"12 Okt 2026","varian":"Emas Champagne","sesuaiUkuran":null,"teks":"Kalung simpel yang gampang dipakai untuk kuliah maupun acara resmi.","foto":""},
+    {"nama":"Nadia P.","bintang":4,"tanggal":"27 Okt 2026","varian":"Perak","sesuaiUkuran":null,"teks":"Rantainya agak tipis sehingga perlu hati-hati saat dipakai. Tampilannya tetap cantik.","foto":""}
   ],
   "p3": [
-    {"nama":"Kevin H.","bintang":5,"tanggal":"6 Okt 2026","varian":"Sage","sesuaiUkuran":null,"teks":"Anyaman rotannya rapi dan terlihat unik. Muat HP dan kartu, cocok untuk hangout sore.","foto":""},
-    {"nama":"Syifa R.","bintang":4,"tanggal":"21 Okt 2026","varian":"Natural Oat","sesuaiUkuran":null,"teks":"Cantik sekali untuk gaya santai, hanya saja talinya agak panjang sehingga perlu disesuaikan.","foto":"rv-p3-2"},
-    {"nama":"Fajar R.","bintang":5,"tanggal":"5 Nov 2026","varian":"Sage","sesuaiUkuran":null,"teks":"Banyak yang bertanya belinya di mana. Ringan dan kuat dipakai seharian.","foto":"rv-p3-3"}
+    {"nama":"Kevin H.","bintang":5,"tanggal":"6 Okt 2026","varian":"Rotan Gelap","sesuaiUkuran":null,"teks":"Anyaman rotannya rapi dan terlihat unik. Muat HP dan kartu, cocok untuk hangout sore.","foto":""},
+    {"nama":"Syifa R.","bintang":4,"tanggal":"21 Okt 2026","varian":"Rotan Natural","sesuaiUkuran":null,"teks":"Cantik sekali untuk gaya santai, hanya saja talinya agak panjang sehingga perlu disesuaikan.","foto":"rv-p3-2"},
+    {"nama":"Fajar R.","bintang":5,"tanggal":"5 Nov 2026","varian":"Rotan Gelap","sesuaiUkuran":null,"teks":"Banyak yang bertanya belinya di mana. Ringan dan kuat dipakai seharian.","foto":"rv-p3-3"}
   ],
   "p4": [
-    {"nama":"Farhan M.","bintang":5,"tanggal":"15 Okt 2026","varian":"Sage · Ukuran 40","sesuaiUkuran":true,"teks":"Kulitnya lembut dan tali sandalnya tidak keras. Enak dipakai berjalan jauh.","foto":"rv-p4-1"},
-    {"nama":"Dimas W.","bintang":5,"tanggal":"30 Okt 2026","varian":"Gading · Ukuran 39","sesuaiUkuran":true,"teks":"Simpel dan serbaguna, cocok untuk akhir pekan. Ukuran sesuai tabel.","foto":"rv-p4-2"},
-    {"nama":"Citra L.","bintang":3,"tanggal":"14 Nov 2026","varian":"Natural Oat · Ukuran 41","sesuaiUkuran":false,"teks":"Ukurannya agak besar, saranku turun setengah ukuran. Kualitas kulitnya tetap bagus.","foto":""}
+    {"nama":"Farhan M.","bintang":5,"tanggal":"15 Okt 2026","varian":"Tan · Ukuran 40","sesuaiUkuran":true,"teks":"Kulitnya lembut dan tali sandalnya tidak keras. Enak dipakai berjalan jauh.","foto":"rv-p4-1"},
+    {"nama":"Dimas W.","bintang":5,"tanggal":"30 Okt 2026","varian":"Arang · Ukuran 39","sesuaiUkuran":true,"teks":"Simpel dan serbaguna, cocok untuk akhir pekan. Ukuran sesuai tabel.","foto":"rv-p4-2"},
+    {"nama":"Citra L.","bintang":3,"tanggal":"14 Nov 2026","varian":"Cokelat Tua · Ukuran 41","sesuaiUkuran":false,"teks":"Ukurannya agak besar, saranku turun setengah ukuran. Kualitas kulitnya tetap bagus.","foto":""}
   ]
 };
